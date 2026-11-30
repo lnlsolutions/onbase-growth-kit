@@ -158,6 +158,93 @@ tbody tr.sel{background:#FBF3EA}
 .spark{display:flex;gap:3px;align-items:flex-end;height:28px;margin:4px 0 2px}
 .spark i{display:block;width:8px;background:#E8825A;border-radius:2px}
 .tw{overflow-x:auto}
+
+/* ---------- grouped nav ---------- */
+.navsec{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6F695C;font-weight:800;padding:11px 9px 4px}
+.navi button.on+.navsec,.navsec:first-of-type{margin-top:0}
+
+/* ---------- the KPI strip that rides above every view ---------- */
+.headwrap{position:sticky;top:0;z-index:22;background:var(--white)}
+.headwrap .top{position:static;border-bottom:0}
+.kstrip{display:flex;gap:20px;padding:8px 22px 9px;background:var(--white);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.kstrip::-webkit-scrollbar{display:none}
+.kstrip .ki{display:flex;flex-direction:column;gap:0;white-space:nowrap;min-width:0}
+.kstrip .kl{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.kstrip .kv{font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.kstrip .kd{font-size:9.5px;color:var(--muted);line-height:1.2}
+
+/* ---------- marketing ---------- */
+.muted{color:var(--muted)}
+.sm{font-size:10.5px}
+.totrow td{background:var(--cream);border-top:1px solid var(--line)}
+.lsaTop{display:flex;align-items:center;gap:7px;font-size:12px;margin-bottom:11px;flex-wrap:wrap}
+.lsaTop b{font-size:15px;letter-spacing:-.01em}
+.lsaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px;margin-bottom:11px}
+.lsaGrid>div{background:var(--cream2);border:1px solid var(--line);border-radius:9px;padding:9px 10px;display:flex;flex-direction:column;gap:1px}
+.lsaGrid .kl{font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.lsaGrid b{font-size:16px;letter-spacing:-.02em}
+.lsaGrid .kd{font-size:9.5px;color:var(--muted)}
+.move{background:var(--cream2);border:1px solid var(--line);border-radius:9px;padding:10px 11px}
+.mvTop{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:4px}
+.mvTop b{font-size:12px;line-height:1.3}
+.arrow{text-align:center;color:var(--orange);font-weight:900;font-size:15px;line-height:1;padding:5px 0}
+
+/* ---------- funnel ---------- */
+.fnrow{display:grid;grid-template-columns:190px 1fr 96px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #EDEAE2}
+.fnrow:last-child{border-bottom:0}
+.fnlab b{display:block;font-size:12.5px}
+.fnlab span{font-size:10.5px;color:var(--muted)}
+.fnbarwrap{background:var(--cream);border-radius:7px;overflow:hidden;height:30px}
+.fnbar{height:100%;background:linear-gradient(90deg,var(--orange),#E88A5E);border-radius:7px;display:flex;align-items:center;padding:0 10px;transition:width .3s}
+.fnbar span{color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
+.fnmeta{text-align:right;line-height:1.25}
+.fnmeta b{display:block;font-size:13px}
+.fnmeta span{font-size:10.5px;color:var(--muted)}
+.leak{display:flex;gap:12px;align-items:flex-start;background:#FBF0DC;border:1px solid #EBD9B4;border-radius:10px;padding:12px}
+.leak.second{background:var(--cream2);border-color:var(--line);margin-top:10px}
+.lkNum{font-size:22px;font-weight:900;letter-spacing:-.03em;color:var(--amber);line-height:1}
+.leak.second .lkNum{color:var(--muted);font-size:18px}
+.leak b{font-size:12.5px}
+
+/* ---------- voice on the assistant ---------- */
+.askMic{background:var(--white);border:1px solid var(--line);border-radius:8px;width:34px;flex:0 0 auto;font-size:14px;cursor:pointer;color:var(--ink)}
+.askMic:hover{border-color:var(--ink)}
+.askMic.on{background:var(--red);border-color:var(--red);color:#fff;animation:obPulse 1.1s infinite}
+@keyframes obPulse{0%,100%{box-shadow:0 0 0 0 rgba(178,58,46,.45)}50%{box-shadow:0 0 0 7px rgba(178,58,46,0)}}
+
+@media(max-width:1080px){
+  .navsec{padding:8px 9px 3px;width:100%}
+  .kstrip{gap:15px;padding:7px 14px}
+  .fnrow{grid-template-columns:1fr;gap:5px;padding:8px 0}
+  .fnmeta{text-align:left;display:flex;gap:8px;align-items:baseline}
+  .fnbarwrap{height:26px}
+}
+
+/* ---------- width safety: nothing may push the page sideways ---------- */
+@media(min-width:1081px){
+  .app{grid-template-columns:236px minmax(0,1fr)}
+  .cols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .mapsplit{grid-template-columns:minmax(0,1fr) 250px}
+}
+.cols>*{min-width:0}
+#geMap{min-width:0;overflow:hidden}
+#geMap svg{width:100%;height:auto;display:block}
+.panel .body.p0{overflow-x:auto}
+@media(max-width:1080px){.mapsplit{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- narrow-screen safety for the new blocks ---------- */
+.leak{flex-wrap:wrap}
+.leak>div{min-width:0;flex:1 1 220px}
+.acts{flex-wrap:wrap}
+.bar{min-width:0}
+.bar>span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:560px){
+  .leak{flex-direction:column;gap:8px}
+  .lkNum{font-size:20px}
+  .bar{grid-template-columns:96px 1fr 52px;font-size:11.5px}
+  .fnlab b{font-size:12px}
+  .move{padding:9px 10px}
+}
 </style></head><body>
 <div class="gate" id="gate"><div class="box">
   <div class="mark" style="margin-bottom:10px">O</div>
@@ -171,30 +258,38 @@ tbody tr.sel{background:#FBF3EA}
   <aside class="side">
     <div class="logo"><div class="mark">O</div><div><b>ONBASE</b><span>growth system</span></div></div>
     <nav class="navi" id="nav">
+      <div class="navsec">Today</div>
       <button data-v="overview" class="on"><span class="ic">▦</span><span>Overview</span></button>
+      <div class="navsec">Growth</div>
+      <button data-v="marketing"><span class="ic">◈</span><span>Marketing</span></button>
+      <button data-v="funnel"><span class="ic">▽</span><span>Funnel</span></button>
+      <button data-v="geo"><span class="ic">⌖</span><span>Locations</span></button>
+      <button data-v="seo"><span class="ic">⌕</span><span>SEO tracking</span></button>
+      <button data-v="gtm"><span class="ic">⚙</span><span>GTM deployment</span></button>
       <button data-v="gtmplan"><span class="ic">◎</span><span>GTM plan</span></button>
+      <button data-v="spend"><span class="ic">◔</span><span>Channels and CAC</span></button>
+      <div class="navsec">Pipeline</div>
+      <button data-v="waitlist"><span class="ic">◎</span><span>Waitlist</span></button>
+      <button data-v="members"><span class="ic">◉</span><span>Memberships</span></button>
+      <button data-v="roster"><span class="ic">◍</span><span>Member records</span></button>
+      <div class="navsec">Operations</div>
+      <button data-v="schedule"><span class="ic">▣</span><span>Cages and sessions</span></button>
+      <button data-v="coaches"><span class="ic">⚑</span><span>Coaches</span></button>
+      <button data-v="revenue"><span class="ic">▤</span><span>Revenue and MRR</span></button>
+      <button data-v="retention"><span class="ic">↻</span><span>Retention</span></button>
+      <button data-v="recovery"><span class="ic">⇄</span><span>Recovery</span></button>
+      <button data-v="reviews"><span class="ic">★</span><span>Reviews</span></button>
+      <button data-v="trends"><span class="ic">◐</span><span>Benchmarks</span></button>
+      <div class="navsec">Platform</div>
       <button data-v="skip"><span class="ic">⚡</span><span>Skip integration</span></button>
       <button data-v="server"><span class="ic">▤</span><span>Server</span></button>
       <button data-v="tenants"><span class="ic">⛨</span><span>Tenants</span></button>
-      <button data-v="geo"><span class="ic">◈</span><span>Geofencing</span></button>
-      <button data-v="seo"><span class="ic">⌕</span><span>SEO tracking</span></button>
-      <button data-v="gtm"><span class="ic">⚙</span><span>GTM deployment</span></button>
-      <button data-v="waitlist"><span class="ic">◎</span><span>Waitlist</span></button>
-      <button data-v="spend"><span class="ic">◈</span><span>Spend and CAC</span></button>
-      <button data-v="members"><span class="ic">◉</span><span>Memberships</span></button>
-      <button data-v="roster"><span class="ic">◍</span><span>Member records</span></button>
-      <button data-v="revenue"><span class="ic">▤</span><span>Revenue and MRR</span></button>
-      <button data-v="schedule"><span class="ic">▣</span><span>Cages and sessions</span></button>
-      <button data-v="coaches"><span class="ic">⚑</span><span>Coaches</span></button>
-      <button data-v="retention"><span class="ic">↻</span><span>Retention</span></button>
-      <button data-v="reviews"><span class="ic">★</span><span>Reviews</span></button>
-      <button data-v="recovery"><span class="ic">⇄</span><span>Recovery</span></button>
-      <button data-v="trends"><span class="ic">◐</span><span>Benchmarks</span></button>
-      <button data-v="sources"><span class="ic">▤</span><span>Data sources</span></button>
+      <button data-v="sources"><span class="ic">◍</span><span>Data sources</span></button>
     </nav>
     <div class="sidefoot">ONBASE Athlete<br><b style="color:#fff">Steve Lundin</b> · manager<br>8150 E Germann Rd, Mesa</div>
   </aside>
   <main class="main">
+    <div class="headwrap">
     <div class="top">
       <h1 id="ttl">Overview</h1><span class="sub" id="sub">Priority one: convert the waitlist, then 250 members at $250 ARPM by April</span>
       <div class="spacer"></div>
@@ -202,6 +297,8 @@ tbody tr.sel{background:#FBF3EA}
       <button class="btn sm ghost" onclick="toast('HubSpot sync started, 120 waitlist contacts queued')">Sync HubSpot</button>
       <button class="btn sm ghost" onclick="toast('Shopify sync started, 34 memberships pulled')">Sync Shopify</button>
       <div class="avatar" title="Steve Lundin">SL</div>
+    </div>
+    <div class="kstrip" id="kstrip"></div>
     </div>
 
     <section class="view on" id="v-overview">
@@ -421,6 +518,32 @@ tbody tr.sel{background:#FBF3EA}
         <div class="panel"><div class="head"><h2>New signups by week</h2><div class="spacer"></div><span class="chip n">10 weeks</span></div><div class="body"><div class="bars" id="wlWeeks"></div></div></div>
         <div class="panel"><div class="head"><h2>Where they come from</h2></div><div class="body"><div class="bars" id="wlSources"></div><div class="note">Flyer QR codes and face to face convert best. Social brings volume but the lowest show rate.</div></div></div>
       </div>
+    </section>
+
+    <section class="view" id="v-marketing">
+      <div class="cards" id="mkKpis"></div>
+      <div class="cols">
+        <div class="panel"><div class="head"><h2>Campaigns, this month</h2><div class="spacer"></div><span class="chip">live and paused</span></div>
+          <div class="body p0"><table><thead><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">CPL</th><th class="num">Booked</th><th class="num">Cost per booking</th><th class="num">Showed</th><th class="num">Members</th><th class="num">Return</th><th>Status</th><th></th></tr></thead><tbody id="mkCamp"></tbody></table></div></div>
+        <div>
+          <div class="panel"><div class="head"><h2>Google Local Services</h2><div class="spacer"></div><span class="chip b">LSA</span></div><div class="body" id="mkLsa"></div></div>
+          <div class="panel"><div class="head"><h2>Pace against the month</h2></div><div class="body" id="mkPace"></div></div>
+        </div>
+      </div>
+      <div class="panel"><div class="head"><h2>Where the money should move</h2><div class="spacer"></div><span class="chip a">same budget, better mix</span></div><div class="body" id="mkMove"></div></div>
+    </section>
+
+    <section class="view" id="v-funnel">
+      <div class="cards" id="fnKpis"></div>
+      <div class="cols">
+        <div class="panel"><div class="head"><h2>Lead to member</h2><div class="spacer"></div><span class="chip">last 30 days</span></div><div class="body" id="fnBars"></div></div>
+        <div>
+          <div class="panel"><div class="head"><h2>Where it leaks</h2></div><div class="body" id="fnLeak"></div></div>
+          <div class="panel"><div class="head"><h2>What these members are worth</h2></div><div class="body" id="fnValue"></div></div>
+        </div>
+      </div>
+      <div class="panel"><div class="head"><h2>Funnel by channel</h2></div>
+        <div class="body p0"><table><thead><tr><th>Channel</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">Share</th><th class="num">Booked</th><th class="num">Show rate</th><th class="num">Members</th><th class="num">Lead to member</th><th class="num">Cost per member</th></tr></thead><tbody id="fnByCh"></tbody></table></div></div>
     </section>
 
     <section class="view" id="v-spend">
@@ -3758,6 +3881,394 @@ if(_dayModal2){
       '<button class="btn ghost" onclick="pickMember(\'Log a touch\',function(id){touchModal(id)})">Log a touch</button></div>');
   };
 }
+
+</script>
+<script>
+/* ============================================================
+   Marketing cockpit, funnel, targeted locations, KPI strip,
+   voice on the assistant, and campaign actions.
+   Everything here rolls up to the same CHANNELS the spend tab
+   already uses, so no two tabs can disagree.
+   ============================================================ */
+
+const CAMPAIGNS=[
+ {n:'LSA · Batting and strength training', ch:'Google Search', type:'LSA', spend:240, leads:12, booked:8, showed:6, members:4, status:'On',
+  note:'Google Guaranteed. Calls and messages straight from the local services profile.'},
+ {n:'Search · Youth hitting programs', ch:'Google Search', type:'Search', spend:140, leads:6, booked:4, showed:3, members:2, status:'On',
+  note:'Exact match on youth hitting, baseball lessons Mesa and softball training.'},
+ {n:'Meta · Waitlist to trial', ch:'Meta, Instagram and Facebook', type:'Prospecting', spend:620, leads:34, booked:17, showed:9, members:5, status:'On',
+  note:'Broad east valley, parents 30 to 50. Highest volume, softest show rate.'},
+ {n:'Meta · Retargeting site visits', ch:'Meta, Instagram and Facebook', type:'Retargeting', spend:310, leads:18, booked:10, showed:6, members:3, status:'On',
+  note:'Anyone who hit the pricing page and left. Cheapest booked appointment in the account.'},
+ {n:'Meta · Coach and parent video', ch:'Meta, Instagram and Facebook', type:'Prospecting', spend:220, leads:10, booked:5, showed:3, members:1, status:'Paused',
+  note:'Paused last week. Views were cheap, bookings were not.'},
+ {n:'Flyer QR · School and league handouts', ch:'Flyer QR codes', type:'Offline', spend:200, leads:28, booked:18, showed:13, members:9, status:'On',
+  note:'Best show rate in the account. Local, warm, and cheap to run.'},
+ {n:'Referral credits · Member invites', ch:'Referral credits', type:'Referral', spend:120, leads:12, booked:8, showed:6, members:4, status:'On',
+  note:'$25 credit both ways. Every referral shows up.'}
+];
+
+const LSA={spend:240, budget:400, leads:12, calls:9, messages:3, booked:8, showed:6, members:4, status:'On', badge:'Google Guaranteed'};
+
+const FUNNEL=[
+ {k:'Leads', n:120, note:'form fills, calls and DMs'},
+ {k:'Contacted', n:98, note:'first touch inside 24 hours'},
+ {k:'Booked', n:70, note:'a real appointment on the calendar'},
+ {k:'Showed', n:46, note:'walked in the door'},
+ {k:'Members', n:34, note:'signed and paying'}
+];
+
+const SPEED={median:4, under5:82, under15:96, noTouch:11};
+
+const AREAS=[
+ {z:'85212', city:'Mesa', miles:8, drive:11, leads:18, members:6, note:'Home ZIP. Fastest drive, best show rate.'},
+ {z:'85209', city:'Mesa', miles:6, drive:9, leads:15, members:5, note:'East Mesa. Parents already driving past the door.'},
+ {z:'85234', city:'Gilbert', miles:7, drive:12, leads:14, members:4, note:'Strong youth baseball density.'},
+ {z:'85142', city:'Queen Creek', miles:9, drive:16, leads:13, members:3, note:'Growing fast, longer drive, lower show rate.'},
+ {z:'85295', city:'Gilbert', miles:8, drive:14, leads:12, members:3, note:'Newer families, price sensitive.'},
+ {z:'85297', city:'Gilbert', miles:9, drive:15, leads:11, members:2, note:'Thin volume, keep the radius but no extra budget.'}
+];
+
+const ZIP_ROWS=(function(){
+  const zips=['85212','85209','85234','85295','85297','85142','85225','85206','85233','85213'];
+  const w=[18,15,14,13,12,11,10,10,9,8];
+  const tot=w.reduce((a,b)=>a+b,0);
+  return zips.map((z,i)=>({z:z, leads:w[i], spend:Math.round(1850*w[i]/tot),
+    booked:Math.round(w[i]*0.583), showed:Math.round(w[i]*0.383), members:Math.round(w[i]*0.233)}));
+})();
+
+const totalSpend=()=>CAMPAIGNS.reduce((s,c)=>s+c.spend,0);
+const totalLeads=()=>CAMPAIGNS.reduce((s,c)=>s+c.leads,0);
+const totalBooked=()=>CAMPAIGNS.reduce((s,c)=>s+c.booked,0);
+const totalShowed=()=>CAMPAIGNS.reduce((s,c)=>s+c.showed,0);
+const paidMembers=()=>CAMPAIGNS.reduce((s,c)=>s+c.members,0);
+const roasOf=(c)=>c.members*arpu()/Math.max(1,c.spend);
+const lsaSpend=()=>CAMPAIGNS[0].spend;
+
+function syncChannels(){
+  const agg={};
+  CAMPAIGNS.forEach(c=>{const a=agg[c.ch]||(agg[c.ch]={spend:0,leads:0});a.spend+=c.spend;a.leads+=c.leads;});
+  CHANNELS.forEach(ch=>{const a=agg[ch.n];if(a){ch.spend=a.spend;ch.signups=a.leads;}});
+}
+
+/* ---------- the strip that rides above every view ---------- */
+function renderKstrip(){
+  const el=document.getElementById('kstrip'); if(!el)return;
+  const sp=totalSpend(), ld=totalLeads(), bk=totalBooked(), sh=totalShowed();
+  const cells=[
+    ['Spend MTD', money(sp), Math.round(sp/BUDGET*100)+'% of '+money(BUDGET)],
+    ['Leads', ld, money(sp/ld)+' each'],
+    ['Booked', bk, money(sp/bk)+' per booking'],
+    ['Showed', sh, pct(sh/bk*100)+' of booked'],
+    ['Members', members(), money(sp/paidMembers())+' per member'],
+    ['MRR', money(mrr()), 'ARPM '+money(arpu())]
+  ];
+  el.innerHTML=cells.map(c=>'<div class="ki"><div class="kl">'+c[0]+'</div><div class="kv">'+c[1]+'</div><div class="kd">'+c[2]+'</div></div>').join('');
+}
+
+/* ---------- marketing ---------- */
+function renderMarketing(){
+  const sp=totalSpend(), ld=totalLeads(), bk=totalBooked(), sh=totalShowed(), pm=paidMembers();
+  document.getElementById('mkKpis').innerHTML=[
+    kpi('Spend this month',money(sp),Math.round(sp/BUDGET*100)+'% of '+money(BUDGET),sp>BUDGET?'dn':''),
+    kpi('Leads',ld,money(sp/ld)+' cost per lead'),
+    kpi('Cost per booking',money(sp/bk),bk+' bookings'),
+    kpi('Show rate',pct(sh/bk*100),sh+' of '+bk+' showed',sh/bk<0.7?'dn':'up'),
+    kpi('Members won',pm,money(sp/pm)+' cost per member'),
+    kpi('First month return',(sp? (pm*arpu()/sp).toFixed(1):0)+'x',money(pm*arpu())+' of revenue')
+  ].join('');
+
+  const best=CAMPAIGNS.filter(c=>c.status==='On').slice().sort((a,b)=>roasOf(b)-roasOf(a))[0];
+  const worst=CAMPAIGNS.filter(c=>c.status==='On').slice().sort((a,b)=>roasOf(a)-roasOf(b))[0];
+  document.getElementById('mkLsa').innerHTML=
+    '<div class="lsaTop"><span class="chip b">'+LSA.badge+'</span><span class="chip '+(LSA.status==='On'?'g':'a')+'">'+LSA.status+'</span><div class="spacer"></div><b>'+money(lsaSpend())+'</b><span class="muted"> of '+money(LSA.budget)+'</span></div>'+
+    '<div class="lsaGrid">'+
+      '<div><span class="kl">Leads</span><b>'+LSA.leads+'</b><span class="kd">'+LSA.calls+' calls · '+LSA.messages+' messages</span></div>'+
+      '<div><span class="kl">Cost per lead</span><b>'+money(lsaSpend()/LSA.leads)+'</b><span class="kd">cheapest in the account</span></div>'+
+      '<div><span class="kl">Booked</span><b>'+LSA.booked+'</b><span class="kd">'+money(lsaSpend()/LSA.booked)+' each</span></div>'+
+      '<div><span class="kl">Members</span><b>'+LSA.members+'</b><span class="kd">'+money(lsaSpend()/LSA.members)+' each</span></div>'+
+    '</div>'+
+    '<div class="note">LSA is the one channel where the lead is a phone call from someone already searching. It converts at '+pct(LSA.members/LSA.leads*100)+', roughly double Meta, so the $160 of unused budget belongs here first.</div>'+
+    '<div class="acts"><button class="btn blue sm" onclick="shiftBudget(\''+worst.n+'\',\''+best.n+'\',160)">Move $160 to '+best.type+'</button>'+
+    '<button class="btn sm" onclick="adjustLsa()">Adjust LSA budget</button></div>';
+
+  document.getElementById('mkCamp').innerHTML=CAMPAIGNS.map((c,i)=>{
+    const cpl=c.spend/c.leads, cpb=c.spend/c.booked, roas=roasOf(c);
+    const tone=roas>=3?'g':roas>=1.5?'a':'r';
+    return '<tr><td class="wrap"><b>'+c.n+'</b><div class="muted sm">'+c.type+' · '+c.ch+'</div></td>'+
+      '<td class="num">'+money(c.spend)+'</td><td class="num">'+c.leads+'</td><td class="num">'+money(cpl)+'</td>'+
+      '<td class="num">'+c.booked+'</td><td class="num">'+money(cpb)+'</td>'+
+      '<td class="num">'+c.showed+'</td><td class="num">'+c.members+'</td>'+
+      '<td class="num"><span class="chip '+tone+'">'+roas.toFixed(1)+'x</span></td>'+
+      '<td><span class="chip '+(c.status==='On'?'g':'')+'">'+c.status+'</span></td>'+
+      '<td><button class="btn sm" onclick="openCampaign('+i+')">Open</button></td></tr>';
+  }).join('')+
+   '<tr class="totrow"><td><b>Total</b></td><td class="num"><b>'+money(sp)+'</b></td><td class="num"><b>'+ld+'</b></td><td class="num">'+money(sp/ld)+'</td><td class="num"><b>'+bk+'</b></td><td class="num">'+money(sp/bk)+'</td><td class="num">'+sh+'</td><td class="num"><b>'+pm+'</b></td><td class="num"><b>'+(pm*arpu()/sp).toFixed(1)+'x</b></td><td></td><td></td></tr>';
+
+  const pace=Math.round(sp/BUDGET*100);
+  document.getElementById('mkPace').innerHTML=bars([
+    ['Budget used',pace,pace>100?'a':'','$'+Math.round(sp)+' / $'+BUDGET],
+    ['Leads to goal',Math.min(100,Math.round(ld/140*100)),'b',ld+' / 140'],
+    ['Bookings to goal',Math.min(100,Math.round(bk/85*100)),'g',bk+' / 85'],
+    ['Members to goal',Math.min(100,Math.round(pm/40*100)),'',pm+' / 40']
+  ])+'<div class="note">The month is paced at '+pace+' percent with the bookings goal at '+Math.round(bk/85*100)+' percent. Volume is the gap, not money: the budget is nearly spent and the constraint is how many appointments the team can work.</div>';
+
+  document.getElementById('mkMove').innerHTML=
+    '<div class="move"><div class="mvTop"><b>'+worst.n+'</b><span class="chip r">'+roasOf(worst).toFixed(1)+'x</span></div>'+
+      '<div class="note">'+money(worst.spend/worst.leads)+' per lead, '+money(worst.spend/worst.booked)+' per booking, '+worst.members+' members.</div></div>'+
+    '<div class="arrow">→</div>'+
+    '<div class="move"><div class="mvTop"><b>'+best.n+'</b><span class="chip g">'+roasOf(best).toFixed(1)+'x</span></div>'+
+      '<div class="note">'+money(best.spend/best.leads)+' per lead, '+money(best.spend/best.booked)+' per booking, '+best.members+' members.</div></div>'+
+    '<div class="acts" style="margin-top:12px"><button class="btn blue sm" onclick="shiftBudget(\''+worst.n+'\',\''+best.n+'\',200)">Shift $200</button>'+
+      '<button class="btn sm" onclick="shiftBudget(\''+worst.n+'\',\''+best.n+'\',100)">Shift $100</button></div>'+
+    '<div class="note">Same money, moved to the campaign that turns it into members. Both channels stay on, nothing gets shut off.</div>';
+  renderKstrip();
+}
+
+function openCampaign(i){
+  const c=CAMPAIGNS[i];
+  openModal(c.n,
+    '<div class="grid2"><div class="field"><label>Spend</label><input id="cpSpend" type="number" value="'+c.spend+'"></div>'+
+    '<div class="field"><label>Leads</label><input id="cpLeads" type="number" value="'+c.leads+'"></div></div>'+
+    '<div class="grid2"><div class="field"><label>Booked</label><input id="cpBooked" type="number" value="'+c.booked+'"></div>'+
+    '<div class="field"><label>Members</label><input id="cpMembers" type="number" value="'+c.members+'"></div></div>'+
+    '<div class="note">'+c.note+'</div>'+
+    '<div class="note"><b>'+money(c.spend/c.leads)+'</b> per lead · <b>'+money(c.spend/c.booked)+'</b> per booking · <b>'+roasOf(c).toFixed(1)+'x</b> first month return</div>'+
+    '<div class="acts" style="margin-top:10px"><button class="btn blue" onclick="saveCampaign('+i+')">Save</button>'+
+    '<button class="btn" onclick="toggleCampaign('+i+')">'+(c.status==='On'?'Pause':'Resume')+'</button></div>');
+}
+function saveCampaign(i){
+  const c=CAMPAIGNS[i];
+  c.spend=+document.getElementById('cpSpend').value||0;
+  c.leads=+document.getElementById('cpLeads').value||1;
+  c.booked=+document.getElementById('cpBooked').value||0;
+  c.members=+document.getElementById('cpMembers').value||0;
+  syncChannels(); closeModal(); renderMarketing();
+  if(RENDER.spend)RENDER.spend();
+  toast('Saved. Every tab that uses this money updated');
+}
+function toggleCampaign(i){
+  CAMPAIGNS[i].status=CAMPAIGNS[i].status==='On'?'Paused':'On';
+  closeModal(); renderMarketing(); if(RENDER.spend)RENDER.spend();
+  toast(CAMPAIGNS[i].n+' is now '+CAMPAIGNS[i].status.toLowerCase());
+}
+function shiftBudget(from,to,amt){
+  const a=CAMPAIGNS.find(c=>c.n===from), b=CAMPAIGNS.find(c=>c.n===to);
+  if(!a||!b)return;
+  const move=Math.min(amt,a.spend);
+  a.spend-=move; b.spend+=move;
+  syncChannels(); renderMarketing(); if(RENDER.spend)RENDER.spend();
+  toast(money(move)+' moved from '+a.type+' to '+b.type);
+}
+function adjustLsa(){
+  openModal('LSA budget',
+    '<div class="field"><label>Monthly budget</label><input id="lsaB" type="number" value="'+LSA.budget+'"></div>'+
+    '<div class="note">LSA is billed per lead, not per click. Raising the budget only spends if there is search volume to match, which there is in Mesa and Gilbert.</div>'+
+    '<div class="acts" style="margin-top:10px"><button class="btn blue" onclick="saveLsa()">Save</button></div>');
+}
+function saveLsa(){
+  LSA.budget=+document.getElementById('lsaB').value||LSA.budget;
+  closeModal(); renderMarketing(); toast('LSA budget set to '+money(LSA.budget));
+}
+
+/* ---------- funnel ---------- */
+function renderFunnel(){
+  const f=FUNNEL, top=f[0].n;
+  document.getElementById('fnKpis').innerHTML=[
+    kpi('Lead to member',pct(f[4].n/f[0].n*100),f[4].n+' of '+f[0].n+' leads'),
+    kpi('Cost per member',money(totalSpend()/f[4].n),'blended across channels'),
+    kpi('Show rate',pct(f[3].n/f[2].n*100),(f[2].n-f[3].n)+' no-shows'),
+    kpi('Speed to lead',SPEED.median+' min',SPEED.under5+'% answered under 5')
+  ].join('');
+
+  document.getElementById('fnBars').innerHTML=f.map((s,i)=>{
+    const w=Math.max(6,Math.round(s.n/top*100));
+    const drop=i?Math.round((f[i-1].n-s.n)/f[i-1].n*100):0;
+    return '<div class="fnrow"><div class="fnlab"><b>'+s.k+'</b><span>'+s.note+'</span></div>'+
+      '<div class="fnbarwrap"><div class="fnbar" style="width:'+w+'%"><span>'+s.n+'</span></div></div>'+
+      '<div class="fnmeta"><b>'+pct(s.n/top*100)+'</b><span>'+(i?'−'+drop+'%':'of leads')+'</span></div></div>';
+  }).join('');
+
+  document.getElementById('fnLeak').innerHTML=
+    '<div class="leak"><div class="lkNum">34%</div><div><b>Booked to showed is the leak</b>'+
+    '<div class="note">'+(f[2].n-f[3].n)+' people booked an appointment and never walked in. That is the largest drop on the page and it is the cheapest one to fix: a reminder text the day before and a second one two hours out, plus a $20 hold that comes off the first month.</div>'+
+    '<div class="acts"><button class="btn blue sm" onclick="textNoShows()">Text the '+(f[2].n-f[3].n)+' no-shows</button>'+
+    '<button class="btn sm" onclick="toast(\'Deposit rule drafted. Steve has to approve it before it goes live\')">Draft the hold rule</button></div></div></div>'+
+    '<div class="leak second"><div class="lkNum">29%</div><div><b>Contacted to booked</b>'+
+    '<div class="note">22 people were reached and never put on the calendar. Speed is the cause: median first touch is '+SPEED.median+' minutes but '+SPEED.noTouch+' leads were never touched at all.</div></div></div>';
+
+  document.getElementById('fnByCh').innerHTML=CHANNELS.map(ch=>{
+    const cs=CAMPAIGNS.filter(c=>c.ch===ch.n);
+    const l=cs.reduce((s,c)=>s+c.leads,0), b=cs.reduce((s,c)=>s+c.booked,0), sh=cs.reduce((s,c)=>s+c.showed,0), m=cs.reduce((s,c)=>s+c.members,0);
+    return '<tr><td class="wrap"><b>'+ch.n+'</b></td><td class="num">'+money(ch.spend)+'</td><td class="num">'+l+'</td>'+
+      '<td class="num">'+pct(l/f[0].n*100)+'</td><td class="num">'+b+'</td><td class="num">'+pct(sh/b*100)+'</td>'+
+      '<td class="num">'+m+'</td><td class="num">'+pct(m/l*100)+'</td><td class="num">'+money(ch.spend/Math.max(1,m))+'</td></tr>';
+  }).join('')+'<tr class="totrow"><td><b>Paid channels</b></td><td class="num"><b>'+money(totalSpend())+'</b></td><td class="num"><b>'+totalLeads()+'</b></td><td class="num">100%</td><td class="num"><b>'+totalBooked()+'</b></td><td class="num">'+pct(totalShowed()/totalBooked()*100)+'</td><td class="num"><b>'+paidMembers()+'</b></td><td class="num">'+pct(paidMembers()/totalLeads()*100)+'</td><td class="num">'+money(totalSpend()/paidMembers())+'</td></tr>'+
+   '<tr><td colspan="9" class="wrap" style="font-size:11px;color:var(--muted);background:var(--cream2)">These channels produced <b>'+paidMembers()+'</b> of the <b>'+members()+'</b> members. The other '+(members()-paidMembers())+' walked in or came from a coach or a member with no ad behind them, so the cost per member above is the paid number, which is the honest one.</td></tr>';
+
+  document.getElementById('fnValue').innerHTML=bars([
+    ['First month',Math.min(100,paidMembers()*arpu()/8000*100),'',money(paidMembers()*arpu())],
+    ['Three months',Math.min(100,paidMembers()*arpu()*3/12000*100),'b',money(paidMembers()*arpu()*3)],
+    ['Six months',Math.min(100,paidMembers()*arpu()*6/20000*100),'g',money(paidMembers()*arpu()*6)]
+  ])+'<div class="note">Against <b>'+money(totalSpend())+'</b> of spend, the '+paidMembers()+' members these campaigns produced are worth <b>'+money(paidMembers()*arpu()*6)+'</b> over six months at today\'s average. That is the number that makes the budget defensible.</div>';
+  renderKstrip();
+}
+function textNoShows(){
+  const n=FUNNEL[2].n-FUNNEL[3].n;
+  toast('Queued '+n+' reminder texts through Skip');
+  askPanel&&askPanel();
+  setTimeout(()=>{askPush('ai','Queued <b>'+n+' reminder texts</b> through Skip: the day before and two hours out, with the rebook link. Nothing sends until you approve it in Skip.');},260);
+}
+
+/* ---------- targeted locations, folded into the geofencing view ---------- */
+function renderLocations(){
+  const host=document.getElementById('v-geo'); if(!host)return;
+  let p=document.getElementById('locPanel');
+  if(!p){
+    p=document.createElement('div'); p.id='locPanel';
+    host.insertBefore(p, host.firstChild);
+  }
+  const rows=ZIP_ROWS.slice().sort((a,b)=>b.members-a.members);
+  p.innerHTML=
+    '<div class="panel"><div class="head"><h2>Targeted areas</h2><div class="spacer"></div><span class="chip b">radius targeting</span></div>'+
+    '<div class="body p0"><table><thead><tr><th>ZIP</th><th>City</th><th class="num">Radius</th><th class="num">Drive</th><th class="num">Leads</th><th class="num">Members</th><th class="num">Cost per member</th><th></th></tr></thead><tbody>'+
+    AREAS.map((a,i)=>'<tr><td><b>'+a.z+'</b></td><td>'+a.city+'</td><td class="num">'+a.miles+' mi</td><td class="num">'+a.drive+' min</td>'+
+      '<td class="num">'+a.leads+'</td><td class="num">'+a.members+'</td><td class="num">'+money(totalSpend()*a.leads/totalLeads()/a.members)+'</td>'+
+      '<td><button class="btn sm" onclick="areaModal('+i+')">Open</button></td></tr>').join('')+
+    '</tbody></table></div></div>'+
+    '<div class="panel"><div class="head"><h2>Performance by ZIP</h2><div class="spacer"></div><span class="chip">last 30 days</span></div>'+
+    '<div class="body p0"><table><thead><tr><th>ZIP</th><th class="num">Leads</th><th class="num">Spend</th><th class="num">Cost per lead</th><th class="num">Booked</th><th class="num">Showed</th><th class="num">Members</th><th class="num">Cost per member</th></tr></thead><tbody>'+
+    rows.map(r=>'<tr><td><b>'+r.z+'</b></td><td class="num">'+r.leads+'</td><td class="num">'+money(r.spend)+'</td><td class="num">'+money(r.spend/r.leads)+'</td>'+
+      '<td class="num">'+r.booked+'</td><td class="num">'+r.showed+'</td><td class="num">'+r.members+'</td><td class="num">'+money(r.spend/Math.max(1,r.members))+'</td></tr>').join('')+
+    '<tr class="totrow"><td><b>Total</b></td><td class="num"><b>'+rows.reduce((s,r)=>s+r.leads,0)+'</b></td><td class="num"><b>'+money(rows.reduce((s,r)=>s+r.spend,0))+'</b></td><td class="num">'+money(totalSpend()/totalLeads())+'</td><td class="num"><b>'+rows.reduce((s,r)=>s+r.booked,0)+'</b></td><td class="num">'+rows.reduce((s,r)=>s+r.showed,0)+'</td><td class="num"><b>'+rows.reduce((s,r)=>s+r.members,0)+'</b></td><td class="num">'+money(totalSpend()/paidMembers())+'</td></tr>'+
+    '</tbody></table></div></div>';
+  renderKstrip();
+}
+function areaModal(i){
+  const a=AREAS[i];
+  openModal(a.z+' · '+a.city,
+    '<div class="grid2"><div class="field"><label>Radius</label><input id="arMiles" type="number" value="'+a.miles+'"></div>'+
+    '<div class="field"><label>Drive time</label><input value="'+a.drive+' min" disabled></div></div>'+
+    '<div class="note">'+a.note+'</div>'+
+    '<div class="note"><b>'+a.leads+'</b> leads and <b>'+a.members+'</b> members from this ZIP, at <b>'+money(totalSpend()*a.leads/totalLeads()/Math.max(1,a.members))+'</b> per member.</div>'+
+    '<div class="acts" style="margin-top:10px"><button class="btn blue" onclick="saveArea('+i+')">Save radius</button>'+
+    '<button class="btn" onclick="toast(\'Fence redrawn around '+a.z+', tag live in GTM\')">Redraw fence</button></div>');
+}
+function saveArea(i){
+  AREAS[i].miles=+document.getElementById('arMiles').value||AREAS[i].miles;
+  closeModal(); renderLocations(); toast('Radius set to '+AREAS[i].miles+' miles around '+AREAS[i].z);
+}
+
+/* ---------- register the views ---------- */
+NAV.marketing=['Marketing','Where the money goes, what it brings back, and what to move'];
+NAV.funnel=['Lead to member funnel','Every step from first touch to paying member, and where it leaks'];
+NAV.geo=['Locations','Targeted areas, the fences around them, and what each ZIP returns'];
+RENDER.marketing=renderMarketing;
+RENDER.funnel=renderFunnel;
+const _geoRender=RENDER.geo;
+RENDER.geo=function(){ _geoRender&&_geoRender(); renderLocations(); };
+
+/* keep the strip honest on every screen */
+const _goBase2=go;
+go=function(v){ _goBase2(v); renderKstrip(); };
+
+/* ---------- the assistant: voice, new intents, new chips ---------- */
+function obAsk(q){ document.getElementById('askInput').value=q; askSend(); }
+
+function obVoice(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const mic=document.getElementById('askMic');
+  if(!SR){ toast('This browser has no voice input. Chrome and Safari do'); return; }
+  if(window._obRec){ try{window._obRec.stop()}catch(e){} window._obRec=null; mic&&mic.classList.remove('on'); return; }
+  const r=new SR(); r.lang='en-US'; r.interimResults=false; r.maxAlternatives=1;
+  r.onstart=function(){ mic&&mic.classList.add('on') };
+  r.onresult=function(e){
+    const txt=e.results[0][0].transcript;
+    mic&&mic.classList.remove('on'); window._obRec=null;
+    document.getElementById('askInput').value=txt; askSend();
+  };
+  r.onerror=function(){ mic&&mic.classList.remove('on'); window._obRec=null; toast('Did not catch that, try again'); };
+  r.onend=function(){ mic&&mic.classList.remove('on'); window._obRec=null };
+  window._obRec=r; try{ r.start() }catch(e){}
+}
+
+const _askPanel=askPanel;
+askPanel=function(){
+  _askPanel();
+  const inp=document.getElementById('askInput');
+  if(inp && !document.getElementById('askMic')){
+    const b=document.createElement('button');
+    b.id='askMic'; b.className='askMic'; b.type='button'; b.title='Talk to it'; b.textContent='🎤';
+    b.onclick=obVoice;
+    inp.parentNode.insertBefore(b,inp.nextSibling);
+  }
+};
+
+const _askChips=askChips;
+askChips=function(){
+  _askChips();
+  const c=document.getElementById('askChips'); if(!c)return;
+  const active=(document.querySelector('.view.on')||{}).id||'v-overview';
+  const extra={
+    'v-marketing':[['Where should the budget go?','money'],['How is LSA doing?','lsa'],['What is our ROAS?','roas']],
+    'v-funnel':[['Where are we losing people?','leak'],['What is our show rate?','show'],['Cost per member?','cpm']],
+    'v-geo':[['Which ZIP converts best?','zips'],['Where should we add radius?','radius']],
+    'v-spend':[['How is LSA doing?','lsa'],['Which campaign is worst?','worst']]
+  }[active];
+  if(extra){
+    c.innerHTML=extra.map(x=>'<button onclick="obAsk(\''+x[0]+'\')">'+x[0]+'</button>').join('')+
+      '<button onclick="obAsk(\'What can you do?\')">What can you do?</button>';
+  }
+};
+
+const _askAnswer=askAnswer;
+askAnswer=function(raw){
+  const q=String(raw||'').toLowerCase();
+  const has=re=>re.test(q);
+  const sp=totalSpend(), ld=totalLeads(), bk=totalBooked(), sh=totalShowed(), pm=paidMembers();
+
+  if(has(/lsa|local services|google guaranteed/)){
+    return {html:'LSA is <b>'+money(lsaSpend())+'</b> of the <b>'+money(LSA.budget)+'</b> budget, producing <b>'+LSA.leads+' leads</b> ('+LSA.calls+' calls and '+LSA.messages+' messages) at <b>'+money(lsaSpend()/LSA.leads)+'</b> each. That is the cheapest lead in the account and it turns into <b>'+LSA.members+' members</b>, '+money(lsaSpend()/LSA.members)+' each. There is '+money(LSA.budget-lsaSpend())+' of unused budget sitting there. Want me to raise it?',tab:'marketing'};
+  }
+  if(has(/roas|return on ad|what do we get back|return on spend/)){
+    return {html:'<b>'+(pm*arpu()/sp).toFixed(1)+'x</b> in the first month: '+money(pm*arpu())+' of revenue against '+money(sp)+' of spend. Over six months the same members are worth <b>'+money(pm*arpu()*6)+'</b>, which is <b>'+(pm*arpu()*6/sp).toFixed(0)+'x</b>. The weakest campaign is '+CAMPAIGNS.slice().sort((a,b)=>roasOf(a)-roasOf(b))[0].n+'.',tab:'marketing'};
+  }
+  if(has(/campaign|ad set|which ad|creative|pause|budget|move money|shift/)||/^(move|shift)\s+\$?\d+/.test(q.trim())){
+    const best=CAMPAIGNS.filter(c=>c.status==='On').slice().sort((a,b)=>roasOf(b)-roasOf(a))[0];
+    const worst=CAMPAIGNS.filter(c=>c.status==='On').slice().sort((a,b)=>roasOf(a)-roasOf(b))[0];
+    const mv=q.match(/\$?\s?(\d{2,4})/);
+    if(has(/move|shift/)&&mv){
+      shiftBudget(worst.n,best.n,parseInt(mv[1],10));
+      return {html:'Moved <b>'+money(parseInt(mv[1],10))+'</b> from '+worst.type+' to '+best.type+'. The marketing tab and the spend tab both updated. That is the whole point of one number living in one place.',tab:'marketing'};
+    }
+    return {html:'<b>'+CAMPAIGNS.length+' campaigns</b>, '+money(sp)+' spent, <b>'+ld+' leads</b>, <b>'+bk+' booked</b>, <b>'+pm+' members</b>. Best return is <b>'+best.n+'</b> at '+roasOf(best).toFixed(1)+'x. Weakest live one is <b>'+worst.n+'</b> at '+roasOf(worst).toFixed(1)+'x, '+money(worst.spend/worst.booked)+' per booking. Say <b>move 200</b> and I will shift it.',tab:'marketing'};
+  }
+  if(has(/funnel|drop|leak|losing|lose|conversion|show rate|no.?show/)){
+    const leak=FUNNEL[2].n-FUNNEL[3].n;
+    return {html:'Leads <b>'+ld+'</b> → contacted <b>98</b> → booked <b>'+bk+'</b> → showed <b>'+sh+'</b> → members <b>'+members()+'</b>. The biggest leak is <b>booked to showed, '+leak+' people (34%)</b>. Second is contacted to booked, 29%. Show rate is <b>'+pct(sh/bk*100)+'</b> and speed to lead is <b>'+SPEED.median+' minutes</b>. Say <b>text the no-shows</b> and I will queue the reminders.',tab:'funnel'};
+  }
+  if(has(/zip|location|area|radius|where are (our|the) leads|geo/)){
+    const best=ZIP_ROWS.slice().sort((a,b)=>b.members/a.spend-(a.members/a.spend))[0];
+    const worst=ZIP_ROWS.slice().sort((a,b)=>a.members/a.spend-(b.members/b.spend))[0];
+    return {html:'Six targeted areas on radius and ten ZIPs reporting. <b>'+best.z+'</b> converts best: '+best.leads+' leads and '+best.members+' members on '+money(best.spend)+'. <b>'+worst.z+'</b> is the softest at '+worst.members+' members on '+money(worst.spend)+'. The home ZIP '+AREAS[0].z+' has the best show rate because the drive is 11 minutes.',tab:'geo'};
+  }
+  if(has(/cost per member|cpm|cac\b|acquisition/)){
+    return {html:'Blended cost per member is <b>'+money(sp/pm)+'</b> across paid channels. Cheapest is LSA at <b>'+money(lsaSpend()/LSA.members)+'</b>, most expensive is '+CAMPAIGNS.slice().sort((a,b)=>b.spend/Math.max(1,b.members)-a.spend/Math.max(1,a.members))[0].n+'. At an ARPM of '+money(arpu())+', every member pays back the ad cost in under two weeks.',tab:'marketing'};
+  }
+  if(has(/text the no|remind the no|no.?shows/)){
+    textNoShows();
+    return {html:'Queued the reminder texts for the <b>'+(FUNNEL[2].n-FUNNEL[3].n)+' no-shows</b>: day before and two hours out, with the rebook link. They sit in Skip for approval before anything sends.',tab:'funnel'};
+  }
+  if(has(/what can you do|help|capab/)&&has(/market|funnel|ad|budget|zip|voice/)){
+    return {html:'On the growth side I read and act on: <b>ad spend</b> by channel and campaign, <b>LSA</b> spend, leads, calls and messages, <b>campaign</b> cost per lead, per booking and return, the <b>lead to member funnel</b> with every drop, <b>speed to lead</b>, and <b>targeted areas</b> with the ZIP table. I can move budget between campaigns, pause a campaign, change a radius, text no-shows, and open any record. Ask me by voice with the microphone if typing is slow.'};
+  }
+  return _askAnswer(raw);
+};
+
+/* ---------- boot ---------- */
+syncChannels();
+renderKstrip();
+setTimeout(()=>{ try{ askPanel(); }catch(e){} }, 900);
 
 </script>
 </body></html>
