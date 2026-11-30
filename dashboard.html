@@ -266,8 +266,6 @@ tbody tr.sel{background:#FBF3EA}
       <button data-v="geo"><span class="ic">⌖</span><span>Locations</span></button>
       <button data-v="seo"><span class="ic">⌕</span><span>SEO tracking</span></button>
       <button data-v="gtm"><span class="ic">⚙</span><span>GTM deployment</span></button>
-      <button data-v="gtmplan"><span class="ic">◎</span><span>GTM plan</span></button>
-      <button data-v="spend"><span class="ic">◔</span><span>Channels and CAC</span></button>
       <div class="navsec">Pipeline</div>
       <button data-v="waitlist"><span class="ic">◎</span><span>Waitlist</span></button>
       <button data-v="members"><span class="ic">◉</span><span>Memberships</span></button>
@@ -281,7 +279,6 @@ tbody tr.sel{background:#FBF3EA}
       <button data-v="reviews"><span class="ic">★</span><span>Reviews</span></button>
       <button data-v="trends"><span class="ic">◐</span><span>Benchmarks</span></button>
       <div class="navsec">Platform</div>
-      <button data-v="skip"><span class="ic">⚡</span><span>Skip integration</span></button>
       <button data-v="server"><span class="ic">▤</span><span>Server</span></button>
       <button data-v="tenants"><span class="ic">⛨</span><span>Tenants</span></button>
       <button data-v="sources"><span class="ic">◍</span><span>Data sources</span></button>
@@ -341,28 +338,6 @@ tbody tr.sel{background:#FBF3EA}
       </div>
     </section>
 
-    <section class="view" id="v-gtmplan">
-      <div class="cards" id="gpKpis"></div>
-      <div class="cols">
-        <div>
-          <div class="panel"><div class="head"><h2>The math, in four bars</h2><div class="spacer"></div><span class="chip a">priority one</span></div>
-            <div class="body"><div class="bars" id="gpMath"></div></div></div>
-          <div class="panel"><div class="head"><h2>Lead to member</h2><div class="spacer"></div><span class="chip n">all sources</span></div>
-            <div class="body p0"><table><thead><tr><th>Stage</th><th class="num">People</th><th class="num">Of prior stage</th><th>How it runs</th></tr></thead><tbody id="gpStages"></tbody></table></div>
-            <div class="body"><div class="note">The leak is between replied and toured: 61 replies turn into 38 tours. That is a booking conversation, not a lead problem, and it is the cheapest thing to fix this week.</div></div></div>
-          <div class="panel"><div class="head"><h2>Where the leads come from</h2><div class="spacer"></div><span class="chip a">needs to roughly double</span></div>
-            <div class="body p0"><table><thead><tr><th>Channel</th><th class="num">Leads/wk now</th><th class="num">Needed</th><th class="num">Cost per lead</th><th>Who runs it</th><th></th></tr></thead><tbody id="gpChannels"></tbody></table></div></div>
-        </div>
-        <div>
-          <div class="panel"><div class="head"><h2>The waitlist is a head start, not the plan</h2></div>
-            <div class="body" id="gpWl"></div></div>
-          <div class="panel"><div class="head"><h2>Does the budget hold</h2><div class="spacer"></div><span class="chip g">yes</span></div>
-            <div class="body" id="gpBudget"></div></div>
-          <div class="panel"><div class="head"><h2>ARPM is the cheapest lever</h2></div>
-            <div class="body"><div class="bars" id="gpArpm"></div></div></div>
-        </div>
-      </div>
-    </section>
 
     <section class="view" id="v-sources">
       <div class="cards" id="srcKpis"></div>
@@ -372,29 +347,6 @@ tbody tr.sel{background:#FBF3EA}
       <div class="panel"><div class="head"><h2>Rules we hold to</h2></div><div class="body" id="srcRules"></div></div>
     </section>
 
-    <section class="view" id="v-skip">
-      <div class="cards" id="skKpis"></div>
-      <div class="cols">
-        <div>
-          <div class="panel"><div class="head"><h2>Skip by PlateOps</h2><div class="spacer"></div><span class="chip g">connected</span><span class="chip b">two way</span></div>
-            <div class="body" id="skConn"></div></div>
-          <div class="panel"><div class="head"><h2>Texts to bookings to revenue</h2><div class="spacer"></div><span class="chip n">last 30 days</span></div>
-            <div class="body"><div class="bars" id="skFunnel"></div><div class="note">Every booking is attributed to the message that caused it, not to the channel that first found the lead. That is the difference between a texting tool and a revenue system.</div></div></div>
-          <div class="panel"><div class="head"><h2>What comes back from the inbox</h2><div class="spacer"></div><span class="chip n">read live</span>
-            <button class="btn sm blue" onclick="skipOpen()">Open PlateOps</button></div>
-            <div class="body" id="skBack"></div></div>
-          <div class="panel"><div class="head"><h2>Sync log</h2><div class="spacer"></div><button class="btn sm blue" onclick="skipSync()">Run sync now</button></div>
-            <div class="body p0"><table><thead><tr><th>When</th><th>Direction</th><th class="num">Records</th><th>Result</th></tr></thead><tbody id="skLog"></tbody></table></div></div>
-        </div>
-        <div>
-          <div class="panel"><div class="head"><h2>What we read, what we write</h2></div>
-            <div class="body p0"><table><thead><tr><th>Skip field</th><th>ONBASE field</th><th>Direction</th></tr></thead><tbody id="skMap"></tbody></table></div>
-            <div class="body"><div class="note">Read on the left, write back on the right. The only things ONBASE writes into Skip are tags and outcomes it owns itself.</div></div></div>
-          <div class="panel"><div class="head"><h2>Texting compliance</h2><div class="spacer"></div><span class="chip g">10DLC approved</span></div>
-            <div class="body" id="skComp"></div></div>
-        </div>
-      </div>
-    </section>
 
     <section class="view" id="v-geo">
       <div class="cards" id="geKpis"></div>
@@ -544,21 +496,6 @@ tbody tr.sel{background:#FBF3EA}
         <div class="body p0"><table><thead><tr><th>Channel</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">Share</th><th class="num">Booked</th><th class="num">Show rate</th><th class="num">Members</th><th class="num">Lead to member</th><th class="num">Cost per member</th></tr></thead><tbody id="fnByCh"></tbody></table></div></div>
     </section>
 
-    <section class="view" id="v-spend">
-      <div class="cards" id="spKpis"></div>
-      <div class="cols">
-        <div class="panel"><div class="head"><h2>Spend by channel, this month</h2><div class="spacer"></div><span class="chip n" id="spBudgetChip"></span></div>
-          <div class="body p0"><table><thead><tr><th>Channel</th><th class="num">Spend</th><th class="num">Signups</th><th class="num">Cost per signup</th><th class="num">Show rate</th><th></th></tr></thead><tbody id="spBody"></tbody></table></div>
-          <div class="body"><div class="note" id="spNote"></div></div></div>
-        <div>
-          <div class="panel"><div class="head"><h2>Budget guardrail</h2></div><div class="body">
-            <div id="spGuard"></div>
-            <div class="note">Steve set $2,000 a month with $500 either way. The bar turns amber past $2,200 and red past $2,500.</div>
-          </div></div>
-          <div class="panel"><div class="head"><h2>Cost per member, not per signup</h2></div><div class="body"><div id="spCac"></div><div class="note">A signup is cheap. A paying member is the number that matters. Blended CAC today is the spend divided by memberships sold, not by waitlist additions.</div></div></div>
-        </div>
-      </div>
-    </section>
 
     <section class="view" id="v-members">
       <div class="cards" id="mbKpis"></div>
@@ -874,6 +811,7 @@ const NAV={overview:['Overview','Priority one: convert the waitlist, then 250 me
  recovery:['Recovery','Abandoned checkouts and leads that never converted'],
  trends:['Benchmarks','Top 10 percent facilities, and competitor moves']};
 function go(v){
+  if(!document.getElementById('v-'+v))return;
   closeModal();
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -1293,7 +1231,7 @@ function copyMove(i){
 }
 
 /* ---------- boot ---------- */
-const RENDER={overview:renderOverview,waitlist:renderWaitlist,spend:renderSpend,members:renderMembers,revenue:renderRevenue,schedule:renderSchedule,coaches:renderCoaches,retention:renderRetention,reviews:renderReviews,recovery:renderRecovery,trends:renderTrends};
+const RENDER={overview:renderOverview,waitlist:renderWaitlist,members:renderMembers,revenue:renderRevenue,schedule:renderSchedule,coaches:renderCoaches,retention:renderRetention,reviews:renderReviews,recovery:renderRecovery,trends:renderTrends};
 function renderAll(){Object.keys(RENDER).forEach(k=>RENDER[k]())}
 function unlock(){
   const v=(document.getElementById('gateCode').value||'').trim().toLowerCase();
@@ -1402,7 +1340,7 @@ function skipSync(){
 
 /* ---------- wire into the dashboard ---------- */
 NAV.skip=['Skip integration','PlateOps is sending the texts. This is what comes back'];
-RENDER.skip=function(){renderSkip();skipBack()};
+
 
 /* the two sentence answer to "what am I looking at", for a first time viewer */
 function ovWhat(){
@@ -1925,10 +1863,36 @@ const _askGoBase=go;
 go=function(v){_askGoBase(v); askChips();
   const s=document.getElementById('askScope');
   if(s)s.textContent='answering on '+((NAV[v]||['this tab'])[0]).toLowerCase();
+  askAutoOpen();
 };
 
-document.addEventListener('DOMContentLoaded',askPanel);
-if(document.readyState!=='loading')askPanel();
+/* ---------- the assistant opens itself on every screen ----------
+   Lands closed, then opens about two and a half seconds later so the
+   person has time to read the screen first. Closing it is respected
+   until the next screen, which re-arms it. */
+let _askAutoT=null;
+function askAutoOpen(){
+  clearTimeout(_askAutoT);
+  _askAutoT=setTimeout(function(){
+    try{
+      if(document.getElementById('gate'))return;
+      const m=document.getElementById('modal');
+      if(m&&m.classList.contains('open'))return;
+      const p=document.getElementById('askPanel'); if(!p)return;
+      if(ASK_OPEN)return;
+      const inp=document.getElementById('askInput');
+      if(inp&&document.activeElement===inp)return;
+      ASK_OPEN=true; p.classList.add('on');
+      const f=document.getElementById('askFab'); if(f)f.classList.add('on');
+      askChips();
+      const sc=document.getElementById('askScope'), tl=document.getElementById('ttl');
+      if(sc&&tl)sc.textContent='answering on '+(tl.textContent||'this screen').toLowerCase();
+    }catch(e){}
+  },2500);
+}
+
+document.addEventListener('DOMContentLoaded',function(){askPanel();askAutoOpen();});
+if(document.readyState!=='loading'){askPanel();askAutoOpen();}
 
 </script>
 <script>
@@ -2600,7 +2564,7 @@ function renderSources(){
 
 NAV.gtmplan=['GTM plan','Priority one: convert the waitlist, then 250 members at $250 ARPM by April'];
 NAV.sources=['Data sources','What each system owns, so nothing gets built twice'];
-RENDER.gtmplan=renderGtmPlan; RENDER.sources=renderSources;
+RENDER.sources=renderSources;
 
 </script>
 <script>
@@ -4041,12 +4005,12 @@ function saveCampaign(i){
   c.booked=+document.getElementById('cpBooked').value||0;
   c.members=+document.getElementById('cpMembers').value||0;
   syncChannels(); closeModal(); renderMarketing();
-  if(RENDER.spend)RENDER.spend();
+ 
   toast('Saved. Every tab that uses this money updated');
 }
 function toggleCampaign(i){
   CAMPAIGNS[i].status=CAMPAIGNS[i].status==='On'?'Paused':'On';
-  closeModal(); renderMarketing(); if(RENDER.spend)RENDER.spend();
+  closeModal(); renderMarketing();
   toast(CAMPAIGNS[i].n+' is now '+CAMPAIGNS[i].status.toLowerCase());
 }
 function shiftBudget(from,to,amt){
@@ -4054,7 +4018,7 @@ function shiftBudget(from,to,amt){
   if(!a||!b)return;
   const move=Math.min(amt,a.spend);
   a.spend-=move; b.spend+=move;
-  syncChannels(); renderMarketing(); if(RENDER.spend)RENDER.spend();
+  syncChannels(); renderMarketing();
   toast(money(move)+' moved from '+a.type+' to '+b.type);
 }
 function adjustLsa(){
