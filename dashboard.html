@@ -302,8 +302,6 @@ tbody tr.sel{background:#FBF3EA}
     </div>
 
     <section class="view on" id="v-overview">
-      <div class="panel" id="ovWhatPanel"><div class="head"><h2>What this is</h2><div class="spacer"></div><span class="chip g">running on your server</span><span class="chip b">yours to sell</span></div>
-        <div class="body" id="ovWhat"></div></div>
       <div class="cards" id="ovKpis"></div>
       <div class="cols">
         <div>
@@ -1427,7 +1425,6 @@ RENDER.overview=function(){
   if(box&&box.querySelectorAll('.card').length<7){
     box.insertAdjacentHTML('beforeend',kpi('Skip attributed',money(SKIP_TOTALS.rev),SKIP_TOTALS.booked+' texted bookings','up'));
   }
-  ovWhat();
   const pace=document.getElementById('ovPaceNote');
   if(pace&&pace.innerHTML.indexOf('Skip')<0){
     pace.innerHTML+=' <b>'+SKIP_TOTALS.booked+' of those signups came from a Skip text</b>, worth '+money(SKIP_TOTALS.rev)+' in booked revenue.';
