@@ -652,7 +652,7 @@ tbody tr.sel{background:#FBF3EA}
 const CODE='onbase2026';
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 const pct=n=>Math.round(n)+'%';
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);if(typeof renderKstrip==='function')setTimeout(renderKstrip,0)}
 function openModal(title,html){document.getElementById('mTitle').textContent=title;document.getElementById('mBody').innerHTML=html;document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 
@@ -681,15 +681,16 @@ const WAITLIST=[];
 })();
 
 const PLANS=[
- {n:'Youth Hitting',cat:'Hitting',price:149,sold:9},
- {n:'Hitting + Strength',cat:'Hitting',price:229,sold:7},
- {n:'Elite Hitting',cat:'Hitting',price:349,sold:3},
- {n:'Strength Only',cat:'Strength',price:99,sold:5},
- {n:'Strength + Speed',cat:'Strength',price:159,sold:3},
- {n:'Nutrition',cat:'Nutrition',price:79,sold:2},
- {n:'Mental Strength',cat:'Mental',price:129,sold:2},
- {n:'Open Gym',cat:'Open gym',price:89,sold:3}
+ {n:'Youth Hitting',cat:'Hitting',price:229,sold:9},
+ {n:'Hitting + Strength',cat:'Hitting',price:319,sold:7},
+ {n:'Elite Hitting',cat:'Hitting',price:449,sold:3},
+ {n:'Strength Only',cat:'Strength',price:149,sold:5},
+ {n:'Strength + Speed',cat:'Strength',price:209,sold:3},
+ {n:'Nutrition',cat:'Nutrition',price:109,sold:2},
+ {n:'Mental Strength',cat:'Mental',price:169,sold:2},
+ {n:'Open Gym',cat:'Open gym',price:129,sold:3}
 ];
+/* blended ARPM lands at $250 on this mix: 8,509 of MRR across 34 members */
 let FAMILY_ADDONS=7, ADDON_PRICE=79;
 
 const CHANNELS=[
@@ -704,11 +705,11 @@ const WL_WEEKS=[6,8,9,11,12,14,13,16,15,16];
 const MB_WEEKS=[2,3,4,5,6,7,7];
 
 const MONTHS=[
- {m:'Dec 2026',members:34,mrr:6199,one:4100,target:20000},
- {m:'Jan 2027',members:58,mrr:10440,one:3600,target:24000},
- {m:'Feb 2027',members:86,mrr:15480,one:2400,target:28000},
- {m:'Mar 2027',members:118,mrr:21240,one:1800,target:30000},
- {m:'Apr 2027',members:152,mrr:27360,one:1200,target:60000}
+ {m:'Dec 2026',members:34,mrr:8509,one:4100,target:20000},
+ {m:'Jan 2027',members:58,mrr:14500,one:3600,target:24000},
+ {m:'Feb 2027',members:86,mrr:21500,one:2400,target:28000},
+ {m:'Mar 2027',members:118,mrr:29500,one:1800,target:30000},
+ {m:'Apr 2027',members:152,mrr:38000,one:1200,target:60000}
 ];
 
 const DAYS=[
@@ -752,7 +753,7 @@ let RATING_HIST=[['Jul',4.4],['Aug',4.5],['Sep',4.6],['Oct',4.7],['Nov',4.8]];
 
 let CARTS=[
  {n:'Tyler Brooks',plan:'Hitting + Strength',val:229,at:'22 min ago',tries:0},
- {n:'Samantha Ortiz',plan:'Elite Hitting',val:349,at:'1 hr ago',tries:1},
+ {n:'Samantha Ortiz',plan:'Elite Hitting',val:449,at:'1 hr ago',tries:1},
  {n:'Luis Navarro',plan:'Youth Hitting',val:149,at:'3 hr ago',tries:0},
  {n:'Bethany Cole',plan:'Strength + Speed',val:159,at:'5 hr ago',tries:1},
  {n:'Marcus Ellis',plan:'Mental Strength',val:129,at:'Yesterday',tries:2},
@@ -760,7 +761,7 @@ let CARTS=[
  {n:'Owen Patel',plan:'Youth Hitting',val:149,at:'2 days ago',tries:1},
  {n:'Kayla Jensen',plan:'Nutrition',val:79,at:'2 days ago',tries:0},
  {n:'Diego Reyes',plan:'Hitting + Strength',val:229,at:'3 days ago',tries:2},
- {n:'Nora Keller',plan:'Elite Hitting',val:349,at:'3 days ago',tries:1},
+ {n:'Nora Keller',plan:'Elite Hitting',val:449,at:'3 days ago',tries:1},
  {n:'Hudson Yates',plan:'Strength Only',val:99,at:'4 days ago',tries:0}
 ];
 let LEADS=[
@@ -777,10 +778,10 @@ let LEADS=[
 ];
 
 const BENCH=[
- {k:'Average revenue per member',top:'$250',now:'$182',gap:'behind'},
+ {k:'Average revenue per member',top:'$250',now:'$250',gap:'ahead'},
  {k:'Monthly churn',top:'under 4%',now:'3.2%',gap:'ahead'},
  {k:'Cage utilization',top:'65%',now:'32%',gap:'behind'},
- {k:'Cost per member',top:'under $40',now:'$54',gap:'behind'},
+ {k:'Blended cost per member',top:'under $40',now:'$54',gap:'behind'},
  {k:'Waitlist to member conversion',top:'40%',now:'28%',gap:'behind'},
  {k:'Reviews per month',top:'12',now:'22',gap:'ahead'},
  {k:'Family plan attach rate',top:'25%',now:'21%',gap:'behind'},
@@ -986,13 +987,16 @@ function renderMembers(){
     kpi('MRR',money(tot),'recurring, billed on the 1st'),
     kpi('ARPM',money(arpu()),'target '+money(250)),
     kpi('Family add-ons',FAMILY_ADDONS,'at '+money(ADDON_PRICE)+' each'),
-    kpi('Highest plan','Elite Hitting',money(349)+' a month'),
+    kpi('Highest plan',PLANS.reduce((a,b)=>b.price>a.price?b:a).n,money(PLANS.reduce((a,b)=>Math.max(a,b.price),0))+' a month'),
     kpi('To 250 members',250-members()+' left','at '+money(250)+' average')
   ].join('');
   document.getElementById('mbBody').innerHTML=PLANS.map((p,i)=>'<tr><td><b>'+p.n+'</b></td><td>'+p.cat+'</td><td class="num">'+money(p.price)+'</td><td class="num">'+p.sold+'</td><td class="num">'+money(p.price*p.sold)+'</td><td class="num">'+pct(p.sold/members()*100)+'</td><td><button class="btn sm" onclick="sellTo('+i+')">Sell</button></td></tr>').join('');
   document.getElementById('mbWeeks').innerHTML=bars(MB_WEEKS.map((v,i)=>['Wk '+(i+1),v/7*100,'',v+' sold']));
-  document.getElementById('mbArpu').innerHTML='<div class="cards" style="margin:0">'+kpi('Today',money(arpu()),'blended')+kpi('Target',money(250),'Steve\'s number')+kpi('Gap',money(250-arpu()),'per member, per month')+'</div>';
-  document.getElementById('mbArpuNote').innerHTML='ARPM is '+money(arpu())+'. Getting to $250 is a mix problem, not a price problem: every Youth Hitting member who moves up to Hitting plus Strength adds $80 a month with no new acquisition cost.';
+  const atTarget=arpu()>=250-1;
+  document.getElementById('mbArpu').innerHTML='<div class="cards" style="margin:0">'+kpi('Today',money(arpu()),'blended')+kpi('Target',money(250),'Steve\'s number')+kpi(atTarget?'Gap':'Still short',atTarget?'Closed':money(250-arpu()),atTarget?'at or above target':'per member, per month',atTarget?'up':'')+'</div>';
+  document.getElementById('mbArpuNote').innerHTML=atTarget
+    ? 'ARPM is '+money(arpu())+', at the $250 Steve asked for, so the ladder is priced right. From here only headcount moves MRR, and every Youth Hitting member who steps up to Hitting plus Strength still adds '+money(PLANS[1].price-PLANS[0].price)+' a month with no new acquisition cost.'
+    : 'ARPM is '+money(arpu())+'. Getting to $250 is a mix problem, not a price problem: every Youth Hitting member who moves up to Hitting plus Strength adds '+money(PLANS[1].price-PLANS[0].price)+' a month with no new acquisition cost.';
 }
 function sellTo(i){openModal('Sell '+PLANS[i].n,'<div class="grid2"><div class="field"><label>Member name</label><input id="slName" placeholder="First and last"></div><div class="field"><label>Payment</label><select id="slPay"><option>Card</option><option>ESA invoice</option><option>ACH</option></select></div></div><div class="field"><label>Add a family athlete (+'+money(ADDON_PRICE)+')</label><select id="slFam"><option>No</option><option>Yes</option></select></div><div class="acts"><button class="btn blue" onclick="doSell('+i+')">Create membership</button></div>');
 }
@@ -1027,7 +1031,7 @@ function renderRevenue(){
     ['Break even',100,'g','Passed'],
     ['$20k to $30k band',100,'g','In band'],
     ['$60k by April',last.mrr/60000*100,'b',pct(last.mrr/60000*100)]
-  ])+'<div class="note" style="margin-top:8px">The April line is the one at risk. It needs 152 members at the current ARPM, or 96 members at the $250 ARPM Steve wants.</div>';
+  ])+'<div class="note" style="margin-top:8px">The April line is the one at risk. At '+money(arpu())+' ARPM the $60,000 target needs <b>'+Math.ceil(60000/arpu())+' members</b>, and the model has '+MONTHS[MONTHS.length-1].members+'. The gap is headcount, not price.</div>';
   document.getElementById('rvMix').innerHTML=bars(PLANS.map(p=>[p.n,p.price*p.sold/mrr()*100,'',money(p.price*p.sold)]).concat([['Family add-ons',FAMILY_ADDONS*ADDON_PRICE/mrr()*100,'a',money(FAMILY_ADDONS*ADDON_PRICE)]]));
 }
 
@@ -1214,15 +1218,16 @@ function doLead(i){
 
 /* ---------- trends ---------- */
 function renderTrends(){
+  const bench=BENCH.map(b=>b.k==='Average revenue per member'?Object.assign({},b,{now:money(arpu()),gap:arpu()>=250?'ahead':'behind'}):b);
   document.getElementById('trKpis').innerHTML=[
-    kpi('Ahead of top 10%',BENCH.filter(b=>b.gap==='ahead').length,'of 8 metrics','up'),
-    kpi('Behind',BENCH.filter(b=>b.gap==='behind').length,'where the work is','dn'),
+    kpi('Ahead of top 10%',bench.filter(b=>b.gap==='ahead').length,'of '+bench.length+' metrics','up'),
+    kpi('Behind',bench.filter(b=>b.gap==='behind').length,'where the work is','dn'),
     kpi('Biggest gap','Utilization','32% against 65%'),
-    kpi('Fastest win','ARPM',money(182)+' to '+money(250)),
+    kpi('Fastest win','Open coach hours',COACHES.reduce((s,c)=>s+c.gaps,0)+' hours that could sell'),
     kpi('Competitors tracked',COMP.length,'social, weekly'),
     kpi('Copy-worthy moves',4,'of 5 this week')
   ].join('');
-  document.getElementById('trBody').innerHTML=BENCH.map(b=>'<tr><td><b>'+b.k+'</b></td><td class="num">'+b.top+'</td><td class="num">'+b.now+'</td><td><span class="chip '+(b.gap==='ahead'?'g':'a')+'">'+b.gap+'</span></td></tr>').join('');
+  document.getElementById('trBody').innerHTML=bench.map(b=>'<tr><td><b>'+b.k+'</b></td><td class="num">'+b.top+'</td><td class="num">'+b.now+'</td><td><span class="chip '+(b.gap==='ahead'?'g':'a')+'">'+b.gap+'</span></td></tr>').join('');
   document.getElementById('trCompBody').innerHTML=COMP.map((c,i)=>'<tr><td><b>'+c.n+'</b></td><td class="tag wrap" style="max-width:280px">'+c.did+'</td><td class="tag wrap" style="max-width:250px">'+c.copy+'</td><td><button class="btn sm" onclick="copyMove('+i+')">Add to plan</button></td></tr>').join('');
 }
 function copyMove(i){
@@ -1628,11 +1633,11 @@ function askAnswer(raw){
 
   /* revenue */
   if(has(/mrr|revenue|income|arr\b|recurring|money coming/)&&!/platform|tenant/.test(q)){
-    return {html:'MRR is <b>'+money(mrr())+'</b> from <b>'+members()+'</b> memberships, which is an average of <b>'+money(arpu())+'</b> per member. The goal Steve gave is $62,500, so the gap is <b>'+money(62500-mrr())+'</b>. The fastest lever is mix: moving 20 members from Youth to Hitting plus Strength adds about $1,600 a month without a single new signup.',tab:'revenue'};
+    return {html:'MRR is <b>'+money(mrr())+'</b> from <b>'+members()+'</b> memberships, which is an average of <b>'+money(arpu())+'</b> per member. The goal Steve gave is $62,500, so the gap is <b>'+money(62500-mrr())+'</b>. The fastest lever is mix: moving 20 members from Youth Hitting to Hitting plus Strength adds about '+money(20*(PLANS[1].price-PLANS[0].price))+' a month without a single new signup.',tab:'revenue'};
   }
 
   /* memberships */
-  if(has(/member|plan|sold|arpu|subscription/)){
+  if(has(/member|plan|sold|arpu|subscription/) && !has(/get to|path to|goal|priority|250 members|how many more|target/)){
     const top=PLANS.slice().sort((a,b)=>b.price*b.sold-a.price*a.sold)[0];
     const byPrice=PLANS.slice().sort((a,b)=>b.price-a.price)[0];
     return {html:'<b>'+members()+'</b> memberships sold across eight plans, <b>'+money(mrr())+'</b> of MRR, <b>'+money(arpu())+'</b> average. The biggest line is <b>'+top.n+'</b> at '+top.sold+' sold and '+money(top.price*top.sold)+' a month. The highest priced is <b>'+byPrice.n+'</b> at '+money(byPrice.price)+' with only '+byPrice.sold+' sold, so that is where the mix upside sits.',tab:'members'};
@@ -1668,7 +1673,7 @@ function askAnswer(raw){
 
   /* retention */
   if(has(/retention|churn|risk|lapse|drifting|cancel/)){
-    return {html:'<b>'+RISK.length+'</b> members are flagged at risk this week, and the ESA ones matter most because the funds release against an invoice. Churn is running <b>3.2%</b> a month. A touch on all '+RISK.length+' is about twenty minutes of texting and protects roughly <b>'+money(RISK.length*182*0.4)+'</b> of MRR at the current average.',tab:'retention'};
+    return {html:'<b>'+RISK.length+'</b> members are flagged at risk this week, and the ESA ones matter most because the funds release against an invoice. Churn is running <b>3.2%</b> a month. A touch on all '+RISK.length+' is about twenty minutes of texting and protects roughly <b>'+money(RISK.length*arpu()*0.4)+'</b> of MRR at the current average.',tab:'retention'};
   }
 
   /* reviews */
@@ -1756,7 +1761,7 @@ function askAnswer(raw){
       return {html:'<b>'+tenStorage().toFixed(1)+' GB</b> used across '+TENANTS.length+' tenants against <b>'+tenQuota()+' GB</b> allocated. Each tenant is measured and billed on their own bucket, so one gym filling up never looks like another running out. The biggest is ONBASE at 4.2 of 25 GB.',tab:'tenants'};
     }
     if(has(/tenant|per gym|per location|platform|mrr/)){
-      return {html:'<b>'+tenLive()+' of '+TENANTS.length+'</b> tenants are live and the platform is billing <b>'+money(tenMRR())+'</b> a month, which is separate from the $6,199 of membership MRR. One is past due in dunning, one is behind the paywall, one is in trial. Each has their own login, their own database schema, their own bucket, their own key and their own nightly backup.',tab:'tenants'};
+      return {html:'<b>'+tenLive()+' of '+TENANTS.length+'</b> tenants are live and the platform is billing <b>'+money(tenMRR())+'</b> a month, which is separate from the '+money(mrr())+' of membership MRR. One is past due in dunning, one is behind the paywall, one is in trial. Each has their own login, their own database schema, their own bucket, their own key and their own nightly backup.',tab:'tenants'};
     }
   }
 
@@ -1780,7 +1785,7 @@ function askAnswer(raw){
   /* gtm plan */
   if(has(/gtm plan|priority|path to|250|goal|convert the waitlist|arpm|target|gap|pace|how do we get/)){
     const gap=TARGET_MEMBERS-members();
-    return {html:'Priority one is <b>'+TARGET_MEMBERS+' members at '+money(TARGET_ARPM)+' ARPM</b>, which is '+money(TARGET_MEMBERS*TARGET_ARPM)+' a month. You are at <b>'+members()+'</b>, so <b>'+gap+'</b> to go, about <b>'+Math.ceil(gap/WEEKS_TO_GOAL)+' a week</b> against '+MB_WEEKS[MB_WEEKS.length-1]+' now. Two things have to be true: leads roughly double to about <b>'+LEADS_NEEDED+' a week</b>, and ARPM moves from '+money(arpu())+' to '+money(TARGET_ARPM)+', which drops the member target from 343 to 250. The waitlist alone caps out around '+Math.round(WAITLIST.length*0.4)+' members, so it is a head start, not the plan.',tab:'gtmplan'};
+    return {html:'Priority one is <b>'+TARGET_MEMBERS+' members at '+money(TARGET_ARPM)+' ARPM</b>, which is '+money(TARGET_MEMBERS*TARGET_ARPM)+' a month. You are at <b>'+members()+'</b>, so <b>'+gap+'</b> to go, about <b>'+Math.ceil(gap/WEEKS_TO_GOAL)+' a week</b> against '+MB_WEEKS[MB_WEEKS.length-1]+' now. Two things have to be true: leads roughly double to about <b>'+LEADS_NEEDED+' a week</b>, and ARPM holds at '+money(arpu())+', which is what keeps the member target at 250 instead of 343. The waitlist alone caps out around '+Math.round(WAITLIST.length*0.4)+' members, so it is a head start, not the plan.',tab:'gtmplan'};
   }
 
   /* data sources */
@@ -2480,7 +2485,7 @@ function renderGtmPlan(){
     kpi('Members today',members(),'of '+TARGET_MEMBERS+' by April or May'),
     kpi('Still to add',gap,'about '+needPerWeek+' a week','a'),
     kpi('Pace now',nowPerWeek+' a week','needs to be '+needPerWeek,'dn'),
-    kpi('ARPM today',money(arpu()),'target '+money(TARGET_ARPM),'a'),
+    kpi('ARPM today',money(arpu()),arpu()>=TARGET_ARPM-1?'at the '+money(TARGET_ARPM)+' target':'target '+money(TARGET_ARPM),arpu()>=TARGET_ARPM-1?'up':'a'),
     kpi('Leads a week',LEADS_NOW,'needs about '+LEADS_NEEDED,'dn'),
     kpi('MRR today',money(mrr()),'of '+money(TARGET_MEMBERS*TARGET_ARPM))
   ].join('');
@@ -2490,7 +2495,7 @@ function renderGtmPlan(){
     ['MRR',mrr()/(TARGET_MEMBERS*TARGET_ARPM)*100,'g',money(mrr())+' / '+money(TARGET_MEMBERS*TARGET_ARPM)],
     ['ARPM',arpu()/TARGET_ARPM*100,'b',money(arpu())+' / '+money(TARGET_ARPM)],
     ['Leads a week',LEADS_NOW/LEADS_NEEDED*100,'a',LEADS_NOW+' / '+LEADS_NEEDED]
-  ])+'<div class="note" style="margin-top:10px">Steve\'s number is <b>'+TARGET_MEMBERS+' members at '+money(TARGET_ARPM)+' ARPM</b>, which is '+money(TARGET_MEMBERS*TARGET_ARPM)+' a month. Everything on this dashboard feeds those four bars. The ARPM bar is the one nobody is watching and it is the cheapest to move.</div>';
+  ])+'<div class="note" style="margin-top:10px">Steve\'s number is <b>'+TARGET_MEMBERS+' members at '+money(TARGET_ARPM)+' ARPM</b>, which is '+money(TARGET_MEMBERS*TARGET_ARPM)+' a month. Everything on this dashboard feeds those four bars. The ARPM bar is priced at the $250 Steve asked for, so headcount is the whole game from here.</div>';
 
   document.getElementById('gpWl').innerHTML=
     '<div class="grid2" style="margin-bottom:10px">'+
@@ -2520,13 +2525,18 @@ function renderGtmPlan(){
     '</div>'+
     '<div class="note">The budget does not need to grow. The volume does. Two channels do most of that work for free: geofencing and organic, which is why both were built before the spend went up. A member acquired at '+money(budget/leadsMo/L2M)+' pays that back in under two months at the target ARPM.</div>';
 
-  document.getElementById('gpArpm').innerHTML=bars([
-    ['Members needed at '+money(arpu()),250/343*100,'a','343'],
-    ['Members needed at '+money(TARGET_ARPM),100,'g','250'],
-    ['Youth Hitting',149/TARGET_ARPM*100,'b',money(149)],
-    ['Hitting plus Strength',229/TARGET_ARPM*100,'b',money(229)],
-    ['Elite Hitting',349/TARGET_ARPM*100,'g',money(349)]
-  ])+'<div class="note" style="margin-top:10px">At today\'s '+money(arpu())+' ARPM the goal needs <b>343 members</b>. At '+money(TARGET_ARPM)+' it needs <b>250</b>. That is 93 fewer memberships to sell for the same revenue, which is why the mix matters more than the headcount.</div>';
+  const pr=n=>PLANS.filter(p=>p.n===n)[0].price;
+  const arpmRows=(arpu()>=TARGET_ARPM-1)
+    ? [['Members needed at '+money(arpu()),100,'g',Math.round(TARGET_MEMBERS*TARGET_ARPM/arpu())+'']]
+    : [['Members needed at '+money(arpu()),250/(TARGET_MEMBERS*TARGET_ARPM/arpu())*100,'a',Math.round(TARGET_MEMBERS*TARGET_ARPM/arpu())+''],
+       ['Members needed at '+money(TARGET_ARPM),100,'g',TARGET_MEMBERS+'']];
+  document.getElementById('gpArpm').innerHTML=bars(arpmRows.concat([
+    ['Youth Hitting',pr('Youth Hitting')/TARGET_ARPM*100,'b',money(pr('Youth Hitting'))],
+    ['Hitting plus Strength',pr('Hitting + Strength')/TARGET_ARPM*100,'b',money(pr('Hitting + Strength'))],
+    ['Elite Hitting',pr('Elite Hitting')/TARGET_ARPM*100,'g',money(pr('Elite Hitting'))]
+  ]))+'<div class="note" style="margin-top:10px">'+(arpu()>=TARGET_ARPM-1
+    ? 'ARPM is '+money(arpu())+', so the goal holds at <b>'+TARGET_MEMBERS+' members</b> and <b>'+money(TARGET_MEMBERS*TARGET_ARPM)+'</b> a month. No price move is needed now: every point of ARPM below $250 would add memberships to sell for the same revenue.'
+    : 'At today\'s '+money(arpu())+' ARPM the goal needs <b>'+Math.round(TARGET_MEMBERS*TARGET_ARPM/arpu())+' members</b>. At '+money(TARGET_ARPM)+' it needs <b>'+TARGET_MEMBERS+'</b>, which is fewer memberships to sell for the same revenue.')+'</div>';
 }
 function gpPlan(i){
   const c=LEAD_PLAN[i];
@@ -2858,7 +2868,7 @@ const TEN_PLANS={
 let TENANTS=[
  {id:'t_onbase',name:'ONBASE Athlete',loc:'Mesa, AZ',plan:'growth',status:'active',recs:161,users:6,card:'4242',
   server:'us-west-2 · 2 vCPU · 4 GB',db:'onbase_t_onbase',bucket:'s3://lnl-tenants/t_onbase/',kms:'key/t_onbase/8f21',
-  used:4.2,last:'2 hours ago',gens:14,restored:'Nov 20, 2026',rto:'12 min',members:34,mrr:6199,lastLogin:'Steve Lundin · 22 min ago',domain:'onbase.lnlsolutions.cc',team:'Steve Lundin (manager), Jacobo M., Kayla B., Dana R.'},
+  used:4.2,last:'2 hours ago',gens:14,restored:'Nov 20, 2026',rto:'12 min',members:34,mrr:8509,lastLogin:'Steve Lundin · 22 min ago',domain:'onbase.lnlsolutions.cc',team:'Steve Lundin (manager), Jacobo M., Kayla B., Dana R.'},
  {id:'t_push',name:'Push Performance',loc:'Tempe, AZ',plan:'starter',status:'active',recs:94,users:2,card:'1881',
   server:'us-west-2 · 1 vCPU · 2 GB',db:'onbase_t_push',bucket:'s3://lnl-tenants/t_push/',kms:'key/t_push/4d77',
   used:1.8,last:'4 hours ago',gens:11,restored:'Nov 18, 2026',rto:'14 min',members:12,mrr:2148,lastLogin:'Marcus Reed · 3 hours ago',domain:'push.lnlsolutions.cc',team:'Marcus Reed (owner), Tia Reed (coach)'},
@@ -4244,7 +4254,7 @@ askAnswer=function(raw){
   }
   if(has(/funnel|drop|leak|losing|lose|conversion|show rate|no.?show/)){
     const leak=FUNNEL[2].n-FUNNEL[3].n;
-    return {html:'Leads <b>'+ld+'</b> → contacted <b>98</b> → booked <b>'+bk+'</b> → showed <b>'+sh+'</b> → members <b>'+members()+'</b>. The biggest leak is <b>booked to showed, '+leak+' people (34%)</b>. Second is contacted to booked, 29%. Show rate is <b>'+pct(sh/bk*100)+'</b> and speed to lead is <b>'+SPEED.median+' minutes</b>. Say <b>text the no-shows</b> and I will queue the reminders.',tab:'funnel'};
+    return {html:'Leads <b>'+ld+'</b> → contacted <b>98</b> → booked <b>'+bk+'</b> → showed <b>'+sh+'</b> → members <b>'+paidMembers()+'</b> paid, '+members()+' on the books. The biggest leak is <b>booked to showed, '+leak+' people (34%)</b>. Second is contacted to booked, 29%. Show rate is <b>'+pct(sh/bk*100)+'</b> and speed to lead is <b>'+SPEED.median+' minutes</b>. Say <b>text the no-shows</b> and I will queue the reminders.',tab:'funnel'};
   }
   if(has(/zip|location|area|radius|where are (our|the) leads|geo/)){
     const best=ZIP_ROWS.slice().sort((a,b)=>b.members/a.spend-(a.members/a.spend))[0];
