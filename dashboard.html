@@ -486,7 +486,7 @@ tbody tr.sel{background:#FBF3EA}
     <section class="view" id="v-funnel">
       <div class="cards" id="fnKpis"></div>
       <div class="cols">
-        <div class="panel"><div class="head"><h2>Lead to member</h2><div class="spacer"></div><span class="chip">last 30 days</span></div><div class="body" id="fnBars"></div></div>
+        <div class="panel"><div class="head"><h2>Lead to member</h2><div class="spacer"></div><span class="chip">last 30 days</span></div><div class="body" id="fnBars"></div><div class="note" id="fnFoot" style="padding:0 16px 12px"></div></div>
         <div>
           <div class="panel"><div class="head"><h2>Where it leaks</h2></div><div class="body" id="fnLeak"></div></div>
           <div class="panel"><div class="head"><h2>What these members are worth</h2></div><div class="body" id="fnValue"></div></div>
@@ -3876,7 +3876,7 @@ const FUNNEL=[
  {k:'Contacted', n:98, note:'first touch inside 24 hours'},
  {k:'Booked', n:70, note:'a real appointment on the calendar'},
  {k:'Showed', n:46, note:'walked in the door'},
- {k:'Members', n:34, note:'signed and paying'}
+ {k:'Members', n:28, note:'signed and paying, from paid channels'}
 ];
 
 const SPEED={median:4, under5:82, under15:96, noTouch:11};
@@ -3913,19 +3913,55 @@ function syncChannels(){
 }
 
 /* ---------- the strip that rides above every view ---------- */
+/* It mirrors the KPI cards of the screen you are actually on, so the bar
+   changes when you change tabs instead of repeating the account totals. */
+function stripCells(){
+  const view=document.querySelector('.view.on'); const out=[];
+  if(view){
+    view.querySelectorAll('.card').forEach(c=>{
+      const l=c.querySelector('.lab'), v=c.querySelector('.val');
+      if(!l||!v)return;
+      const d=c.querySelector('.dlt');
+      out.push([l.textContent.trim(), v.textContent.trim(), d?d.textContent.trim():'']);
+    });
+  }
+  return out;
+}
 function renderKstrip(){
   const el=document.getElementById('kstrip'); if(!el)return;
-  const sp=totalSpend(), ld=totalLeads(), bk=totalBooked(), sh=totalShowed();
-  const cells=[
-    ['Spend MTD', money(sp), Math.round(sp/BUDGET*100)+'% of '+money(BUDGET)],
-    ['Leads', ld, money(sp/ld)+' each'],
-    ['Booked', bk, money(sp/bk)+' per booking'],
-    ['Showed', sh, pct(sh/bk*100)+' of booked'],
-    ['Members', members(), money(sp/paidMembers())+' per member'],
-    ['MRR', money(mrr()), 'ARPM '+money(arpu())]
-  ];
+  let cells=stripCells();
+  if(cells.length<3){
+    const sp=totalSpend(), ld=totalLeads(), bk=totalBooked(), sh=totalShowed(), pm=paidMembers();
+    cells=[
+      ['Spend MTD', money(sp), Math.round(sp/BUDGET*100)+'% of '+money(BUDGET)],
+      ['Leads', ld, money(sp/ld)+' each'],
+      ['Booked', bk, money(sp/bk)+' per booking'],
+      ['Showed', sh, pct(sh/bk*100)+' of booked'],
+      ['Cost per member', money(sp/pm), pm+' came through paid channels'],
+      ['MRR', money(mrr()), 'ARPM '+money(arpu())]
+    ];
+  }
+  if(cells.length<6){
+    const sp=totalSpend(), ld=totalLeads(), bk=totalBooked(), sh=totalShowed(), pm=paidMembers();
+    const fill=[
+      ['Spend MTD', money(sp), Math.round(sp/BUDGET*100)+'% of '+money(BUDGET)],
+      ['Leads', ld, money(sp/ld)+' each'],
+      ['Booked', bk, money(sp/bk)+' per booking'],
+      ['Showed', sh, pct(sh/bk*100)+' of booked'],
+      ['Members', members(), pm+' came through paid channels'],
+      ['MRR', money(mrr()), 'ARPM '+money(arpu())]
+    ];
+    const have=new Set(cells.map(c=>c[0].toLowerCase()));
+    fill.forEach(c=>{ if(cells.length<6 && !have.has(c[0].toLowerCase())){ cells.push(c); have.add(c[0].toLowerCase()) } });
+  }
+  cells=cells.slice(0,6);
+  const sig=cells.map(c=>c.join('|')).join('~');
+  if(el.dataset.sig===sig)return;
+  el.dataset.sig=sig;
   el.innerHTML=cells.map(c=>'<div class="ki"><div class="kl">'+c[0]+'</div><div class="kv">'+c[1]+'</div><div class="kd">'+c[2]+'</div></div>').join('');
 }
+/* any click that changes a number on the screen refreshes the bar */
+document.addEventListener('click',function(){setTimeout(function(){renderKstrip()},80)},true);
 
 /* ---------- marketing ---------- */
 function renderMarketing(){
@@ -4050,6 +4086,8 @@ function renderFunnel(){
       '<div class="fnmeta"><b>'+pct(s.n/top*100)+'</b><span>'+(i?'−'+drop+'%':'of leads')+'</span></div></div>';
   }).join('');
 
+  const fnFoot=document.getElementById('fnFoot');
+  if(fnFoot)fnFoot.innerHTML='This funnel is the paid side only: the same 120 leads the campaigns bought. Those campaigns produced <b>'+paidMembers()+'</b> members. The book carries <b>'+members()+'</b>, because the other '+(members()-paidMembers())+' walked in, were referred, or came through a coach with no ad behind them.';
   document.getElementById('fnLeak').innerHTML=
     '<div class="leak"><div class="lkNum">34%</div><div><b>Booked to showed is the leak</b>'+
     '<div class="note">'+(f[2].n-f[3].n)+' people booked an appointment and never walked in. That is the largest drop on the page and it is the cheapest one to fix: a reminder text the day before and a second one two hours out, plus a $20 hold that comes off the first month.</div>'+
