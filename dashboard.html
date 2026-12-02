@@ -3905,21 +3905,34 @@ const FUNNEL=[
 
 const SPEED={median:4, under5:82, under15:96, noTouch:11};
 
-const AREAS=[
- {z:'85212', city:'Mesa', miles:8, drive:11, leads:18, members:6, note:'Home ZIP. Fastest drive, best show rate.'},
- {z:'85209', city:'Mesa', miles:6, drive:9, leads:15, members:5, note:'East Mesa. Parents already driving past the door.'},
- {z:'85234', city:'Gilbert', miles:7, drive:12, leads:14, members:4, note:'Strong youth baseball density.'},
- {z:'85142', city:'Queen Creek', miles:9, drive:16, leads:13, members:3, note:'Growing fast, longer drive, lower show rate.'},
- {z:'85295', city:'Gilbert', miles:8, drive:14, leads:12, members:3, note:'Newer families, price sensitive.'},
- {z:'85297', city:'Gilbert', miles:9, drive:15, leads:11, members:2, note:'Thin volume, keep the radius but no extra budget.'}
-];
+/* the seven areas Steve named, one row each, with the ZIPs inside them. All simulated. */
+const AREAS=(function(){
+  const rows=areaRows();
+  const meta={'Mesa':{drive:12,miles:8},'Gilbert':{drive:17,miles:10},'Chandler':{drive:23,miles:11},
+    'Queen Creek':{drive:24,miles:12},'San Tan Valley':{drive:34,miles:15},'Tempe':{drive:25,miles:12},
+    'Apache Junction':{drive:28,miles:13}};
+  return rows.map(r=>({city:r.a, z:r.zips.length+' ZIPs', zips:r.zips, miles:meta[r.a].miles,
+    drive:meta[r.a].drive, leads:r.leads, members:r.members, note:r.note}));
+})();
 
+/* every one of the 37 target ZIPs, rolled up to the area it sits in */
 const ZIP_ROWS=(function(){
-  const zips=['85212','85209','85234','85295','85297','85142','85225','85206','85233','85213'];
-  const w=[18,15,14,13,12,11,10,10,9,8];
-  const tot=w.reduce((a,b)=>a+b,0);
-  return zips.map((z,i)=>({z:z, leads:w[i], spend:Math.round(1850*w[i]/tot),
-    booked:Math.round(w[i]*0.583), showed:Math.round(w[i]*0.383), members:Math.round(w[i]*0.233)}));
+  const rows=areaRows();
+  const tl=CAMPAIGNS.reduce((s,c)=>s+c.leads,0);
+  const tb=CAMPAIGNS.reduce((s,c)=>s+c.booked,0);
+  const tm=CAMPAIGNS.reduce((s,c)=>s+c.members,0);
+  const out=[];
+  rows.forEach(a=>{
+    const w=a.zips.map(z=>{let h=0;for(const ch of z)h=(h*31+ch.charCodeAt(0))%997;return 6+(h%10)});
+    const tw=w.reduce((x,y)=>x+y,0);
+    a.zips.forEach((z,i)=>{
+      const leads=Math.max(1,Math.round(a.leads*w[i]/tw));
+      out.push({z:z, area:a.a, leads:leads, spend:Math.round(leads*a.cpl),
+        booked:Math.round(leads*tb/tl), showed:Math.round(leads*tb/tl*0.66),
+        members:Math.round(leads*tm/tl)});
+    });
+  });
+  return out.sort((x,y)=>y.leads-x.leads);
 })();
 
 const totalSpend=()=>CAMPAIGNS.reduce((s,c)=>s+c.spend,0);
@@ -4204,13 +4217,13 @@ function renderLocations(){
   }
   const rows=ZIP_ROWS.slice().sort((a,b)=>b.members-a.members);
   p.innerHTML=
-    '<div class="panel"><div class="head"><h2>Targeted areas</h2><div class="spacer"></div><span class="chip b">radius targeting</span></div>'+
-    '<div class="body p0"><table><thead><tr><th>ZIP</th><th>City</th><th class="num">Radius</th><th class="num">Drive</th><th class="num">Leads</th><th class="num">Members</th><th class="num">Cost per member</th><th></th></tr></thead><tbody>'+
-    AREAS.map((a,i)=>'<tr><td><b>'+a.z+'</b></td><td>'+a.city+'</td><td class="num">'+a.miles+' mi</td><td class="num">'+a.drive+' min</td>'+
-      '<td class="num">'+a.leads+'</td><td class="num">'+a.members+'</td><td class="num">'+money(totalSpend()*a.leads/totalLeads()/a.members)+'</td>'+
+    '<div class="panel"><div class="head"><h2>Targeted areas</h2><div class="spacer"></div><span class="chip n">sample data</span><span class="chip b">radius targeting</span></div>'+
+    '<div class="body p0"><table><thead><tr><th>Area</th><th class="num">ZIPs</th><th class="num">Radius</th><th class="num">Drive</th><th class="num">Leads</th><th class="num">Members</th><th class="num">Cost per member</th><th></th></tr></thead><tbody>'+
+    AREAS.map((a,i)=>'<tr><td class="wrap"><b>'+a.city+'</b><div class="muted sm">'+a.zips.slice(0,3).join(', ')+(a.zips.length>3?' +'+(a.zips.length-3)+' more':'')+'</div></td><td class="num">'+a.zips.length+'</td><td class="num">'+a.miles+' mi</td><td class="num">'+a.drive+' min</td>'+
+      '<td class="num">'+a.leads+'</td><td class="num">'+a.members+'</td><td class="num">'+money(totalSpend()*a.leads/totalLeads()/Math.max(1,a.members))+'</td>'+
       '<td><button class="btn sm" onclick="areaModal('+i+')">Open</button></td></tr>').join('')+
     '</tbody></table></div></div>'+
-    '<div class="panel"><div class="head"><h2>Performance by ZIP</h2><div class="spacer"></div><span class="chip">last 30 days</span></div>'+
+    '<div class="panel"><div class="head"><h2>Performance by ZIP</h2><div class="spacer"></div><span class="chip n">sample data</span><span class="chip">last 30 days</span></div>'+
     '<div class="body p0"><table><thead><tr><th>ZIP</th><th class="num">Leads</th><th class="num">Spend</th><th class="num">Cost per lead</th><th class="num">Booked</th><th class="num">Showed</th><th class="num">Members</th><th class="num">Cost per member</th></tr></thead><tbody>'+
     rows.map(r=>'<tr><td><b>'+r.z+'</b></td><td class="num">'+r.leads+'</td><td class="num">'+money(r.spend)+'</td><td class="num">'+money(r.spend/r.leads)+'</td>'+
       '<td class="num">'+r.booked+'</td><td class="num">'+r.showed+'</td><td class="num">'+r.members+'</td><td class="num">'+money(r.spend/Math.max(1,r.members))+'</td></tr>').join('')+
@@ -4220,9 +4233,10 @@ function renderLocations(){
 }
 function areaModal(i){
   const a=AREAS[i];
-  openModal(a.z+' · '+a.city,
+  openModal(a.city+' · '+a.z,
     '<div class="grid2"><div class="field"><label>Radius</label><input id="arMiles" type="number" value="'+a.miles+'"></div>'+
     '<div class="field"><label>Drive time</label><input value="'+a.drive+' min" disabled></div></div>'+
+    '<div class="note"><b>'+a.zips.length+' ZIPs targeted:</b> <span class="mono">'+a.zips.join(', ')+'</span></div>'+
     '<div class="note">'+a.note+'</div>'+
     '<div class="note"><b>'+a.leads+'</b> leads and <b>'+a.members+'</b> members from this ZIP, at <b>'+money(totalSpend()*a.leads/totalLeads()/Math.max(1,a.members))+'</b> per member.</div>'+
     '<div class="acts" style="margin-top:10px"><button class="btn blue" onclick="saveArea('+i+')">Save radius</button>'+
@@ -4230,7 +4244,7 @@ function areaModal(i){
 }
 function saveArea(i){
   AREAS[i].miles=+document.getElementById('arMiles').value||AREAS[i].miles;
-  closeModal(); renderLocations(); toast('Radius set to '+AREAS[i].miles+' miles around '+AREAS[i].z);
+  closeModal(); renderLocations(); toast('Radius set to '+AREAS[i].miles+' miles around '+AREAS[i].city);
 }
 
 /* ---------- register the views ---------- */
