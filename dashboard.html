@@ -664,6 +664,17 @@ const FIRST=['Jordan','Mason','Ethan','Liam','Noah','Aiden','Caleb','Diego','Eli
 const LAST=['Alvarez','Baker','Castillo','Diaz','Ellis','Foster','Garcia','Hayes','Ibarra','Jensen','Keller','Lopez','Morales','Navarro','Ortiz','Patel','Quintero','Reyes','Sandoval','Torres','Uribe','Vargas','Whitaker','Yates','Zamora','Bennett','Cole','Duarte','Espinoza','Flores'];
 const ROLES=[['parent',62],['athlete',30],['coach',5],['fan',3]];
 const SOURCES=[['Social media',48],['Flyer QR',36],['Face to face',24],['Referral',12]];
+const TARGET_AREAS=[
+ {a:'Mesa',zips:['85201','85202','85203','85204','85205','85206','85207','85208','85209','85210','85212','85213','85215'],w:.30,m:0.85,note:'Home market. 8150 E Germann Rd sits in 85212, so this is the cheapest lead in the account and every landing page already points here.'},
+ {a:'Gilbert',zips:['85233','85234','85295','85296','85297','85298'],w:.24,m:0.95,note:'Second volume market and the strongest parent density. No page of its own yet, so Mesa competes for it and loses.'},
+ {a:'Chandler',zips:['85224','85225','85226','85248','85249','85286'],w:.14,m:1.00,note:'Steady, higher household income, responds to the retargeting set more than cold prospecting.'},
+ {a:'Queen Creek',zips:['85140','85142'],w:.10,m:1.15,note:'Fast growth, younger families. 85143 is shared with San Tan Valley and is counted there.'},
+ {a:'San Tan Valley',zips:['85143','85144'],w:.08,m:1.30,note:'Furthest drive and the longest consideration window. Keep it in the radius but not in the first dollar.'},
+ {a:'Tempe',zips:['85281','85282','85283','85284'],w:.08,m:1.05,note:'Dense, close, but a smaller share of baseball and softball households. Works for strength and adult programs.'},
+ {a:'Apache Junction',zips:['85119','85120','85219','85220'],w:.06,m:1.45,note:'Lowest density and the highest cost per lead. Included because Steve asked for it, held to a small budget share.'}
+];
+const AREA_TOTAL_ZIPS=TARGET_AREAS.reduce((s,a)=>s+a.zips.length,0);
+
 const ZIPS=TARGET_AREAS.reduce((s,a)=>s.concat(a.zips),[]);
 const NAMES=[];
 function seeded(i){return (i*2654435761)%4294967296/4294967296}
@@ -702,17 +713,6 @@ const CHANNELS=[
  {n:'Flyer QR codes',spend:200,signups:28,show:72},
  {n:'Referral credits',spend:120,signups:12,show:78}
 ];
-const TARGET_AREAS=[
- {a:'Mesa',zips:['85201','85202','85203','85204','85205','85206','85207','85208','85209','85210','85212','85213','85215'],w:.30,m:0.85,note:'Home market. 8150 E Germann Rd sits in 85212, so this is the cheapest lead in the account and every landing page already points here.'},
- {a:'Gilbert',zips:['85233','85234','85295','85296','85297','85298'],w:.24,m:0.95,note:'Second volume market and the strongest parent density. No page of its own yet, so Mesa competes for it and loses.'},
- {a:'Chandler',zips:['85224','85225','85226','85248','85249','85286'],w:.14,m:1.00,note:'Steady, higher household income, responds to the retargeting set more than cold prospecting.'},
- {a:'Queen Creek',zips:['85140','85142'],w:.10,m:1.15,note:'Fast growth, younger families. 85143 is shared with San Tan Valley and is counted there.'},
- {a:'San Tan Valley',zips:['85143','85144'],w:.08,m:1.30,note:'Furthest drive and the longest consideration window. Keep it in the radius but not in the first dollar.'},
- {a:'Tempe',zips:['85281','85282','85283','85284'],w:.08,m:1.05,note:'Dense, close, but a smaller share of baseball and softball households. Works for strength and adult programs.'},
- {a:'Apache Junction',zips:['85119','85120','85219','85220'],w:.06,m:1.45,note:'Lowest density and the highest cost per lead. Included because Steve asked for it, held to a small budget share.'}
-];
-const AREA_TOTAL_ZIPS=TARGET_AREAS.reduce((s,a)=>s+a.zips.length,0);
-
 const BUDGET=2000;
 
 const WL_WEEKS=[6,8,9,11,12,14,13,16,15,16];
