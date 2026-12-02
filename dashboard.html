@@ -3912,7 +3912,7 @@ const AREAS=(function(){
     'Queen Creek':{drive:24,miles:12},'San Tan Valley':{drive:34,miles:15},'Tempe':{drive:25,miles:12},
     'Apache Junction':{drive:28,miles:13}};
   return rows.map(r=>({city:r.a, z:r.zips.length+' ZIPs', zips:r.zips, miles:meta[r.a].miles,
-    drive:meta[r.a].drive, leads:r.leads, members:r.members, note:r.note}));
+    drive:meta[r.a].drive, leads:r.leads, members:r.members, cpl:r.cpl, note:r.note}));
 })();
 
 /* every one of the 37 target ZIPs, rolled up to the area it sits in */
@@ -4219,9 +4219,8 @@ function renderLocations(){
   p.innerHTML=
     '<div class="panel"><div class="head"><h2>Targeted areas</h2><div class="spacer"></div><span class="chip n">sample data</span><span class="chip b">radius targeting</span></div>'+
     '<div class="body p0"><table><thead><tr><th>Area</th><th class="num">ZIPs</th><th class="num">Radius</th><th class="num">Drive</th><th class="num">Leads</th><th class="num">Members</th><th class="num">Cost per member</th><th></th></tr></thead><tbody>'+
-    AREAS.map((a,i)=>'<tr><td class="wrap"><b>'+a.city+'</b><div class="muted sm">'+a.zips.slice(0,3).join(', ')+(a.zips.length>3?' +'+(a.zips.length-3)+' more':'')+'</div></td><td class="num">'+a.zips.length+'</td><td class="num">'+a.miles+' mi</td><td class="num">'+a.drive+' min</td>'+
-      '<td class="num">'+a.leads+'</td><td class="num">'+a.members+'</td><td class="num">'+money(totalSpend()*a.leads/totalLeads()/Math.max(1,a.members))+'</td>'+
-      '<td><button class="btn sm" onclick="areaModal('+i+')">Open</button></td></tr>').join('')+
+    AREAS.map((a,i)=>'<tr><td class="wrap"><b style="color:var(--pine);text-decoration:underline;cursor:pointer" onclick="event.stopPropagation();areaModal('+i+')">'+a.city+'</b><div class="muted sm">'+a.zips.slice(0,3).join(', ')+(a.zips.length>3?' +'+(a.zips.length-3)+' more':'')+'</div></td><td class="num">'+a.zips.length+'</td><td class="num">'+a.miles+' mi</td><td class="num">'+a.drive+' min</td>'+
+      '<td class="num">'+a.leads+'</td><td class="num">'+a.members+'</td><td class="num">'+money(a.cpl*a.leads/Math.max(1,a.members))+'</td></tr>').join('')+
     '</tbody></table></div></div>'+
     '<div class="panel"><div class="head"><h2>Performance by ZIP</h2><div class="spacer"></div><span class="chip n">sample data</span><span class="chip">last 30 days</span></div>'+
     '<div class="body p0"><table><thead><tr><th>ZIP</th><th class="num">Leads</th><th class="num">Spend</th><th class="num">Cost per lead</th><th class="num">Booked</th><th class="num">Showed</th><th class="num">Members</th><th class="num">Cost per member</th></tr></thead><tbody>'+
