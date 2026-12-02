@@ -477,7 +477,7 @@ tbody tr.sel{background:#FBF3EA}
           <div class="body p0"><table><thead><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">CPL</th><th class="num">Booked</th><th class="num">Cost per booking</th><th class="num">Showed</th><th class="num">Members</th><th class="num">Return</th><th>Status</th><th></th></tr></thead><tbody id="mkCamp"></tbody></table></div></div>
         <div>
           <div class="panel"><div class="head"><h2>Target areas</h2><div class="spacer"></div><span class="chip n" id="areaZipCount"></span></div>
-          <div class="body p0"><table><thead><tr><th>Area</th><th class="num">ZIPs</th><th class="num">Leads</th><th class="num">Spend</th><th class="num">CPL</th><th class="num">Booked</th><th class="num">Members</th><th class="num">Return</th><th>Share of leads</th></tr></thead><tbody id="mkAreas"></tbody></table></div>
+          <div class="body p0"><table><thead><tr><th>Area</th><th class="num">ZIPs</th><th class="num">Leads</th><th class="num">Spend</th><th class="num">CPL</th><th class="num">Booked</th><th class="num">Members</th><th class="num">Return</th><th>Share of leads</th><th></th></tr></thead><tbody id="mkAreas"></tbody></table></div>
           <div class="body"><div class="note" id="mkAreasNote"></div></div></div>
         <div class="panel"><div class="head"><h2>Google Local Services</h2><div class="spacer"></div><span class="chip b">LSA</span></div><div class="body" id="mkLsa"></div></div>
           <div class="panel"><div class="head"><h2>Pace against the month</h2></div><div class="body" id="mkPace"></div></div>
@@ -4012,11 +4012,12 @@ function renderAreas(){
   const tl=rows.reduce((s,r)=>s+r.leads,0);
   document.getElementById('areaZipCount').textContent=AREA_TOTAL_ZIPS+' ZIPs';
   document.getElementById('mkAreas').innerHTML=rows.map((r,i)=>
-    '<tr onclick="areaOpen('+i+')" style="cursor:pointer"><td class="wrap"><b>'+r.a+'</b><div class="muted sm">'+r.zips.length+' ZIPs</div></td>'+
+    '<tr><td class="wrap"><b>'+r.a+'</b><div class="muted sm">'+r.zips.length+' ZIPs</div></td>'+
     '<td class="num mono">'+r.zips.length+'</td><td class="num">'+r.leads+'</td><td class="num">'+money(r.spend)+'</td>'+
     '<td class="num">'+money(r.cpl)+'</td><td class="num">'+r.booked+'</td><td class="num">'+r.members+'</td>'+
     '<td class="num">'+(r.ret>=3?'<span class="chip g">':r.ret>=1.5?'<span class="chip a">':'<span class="chip r">')+r.ret.toFixed(1)+'x</span></td>'+
-    '<td><span class="track" style="display:block;height:6px;background:#e8eef4;border-radius:4px"><span class="fill" style="display:block;height:6px;border-radius:4px;background:#2f6f5e;width:'+Math.round(r.leads/tl*100)+'%"></span></span></td></tr>').join('');
+    '<td><span class="track" style="display:block;height:6px;background:#e8eef4;border-radius:4px"><span class="fill" style="display:block;height:6px;border-radius:4px;background:#2f6f5e;width:'+Math.round(r.leads/tl*100)+'%"></span></span></td>'+
+    '<td><button class="btn sm" onclick="event.stopPropagation();areaOpen('+i+')">ZIPs</button></td></tr>').join('');
   const best=rows.slice().sort((x,y)=>x.cpl-y.cpl)[0];
   const worst=rows.slice().sort((x,y)=>y.cpl-x.cpl)[0];
   document.getElementById('mkAreasNote').innerHTML='Steve\'s seven target areas, '+AREA_TOTAL_ZIPS+' delivery ZIPs, and every campaign is geo-locked to them. <b>'+best.a+'</b> is the cheapest lead at '+money(best.cpl)+' and <b>'+worst.a+'</b> the dearest at '+money(worst.cpl)+', a '+Math.round(worst.cpl/best.cpl*100-100)+' percent spread for the same creative. Click an area for the ZIP list that goes into Meta and Google.';
