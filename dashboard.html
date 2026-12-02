@@ -476,7 +476,10 @@ tbody tr.sel{background:#FBF3EA}
         <div class="panel"><div class="head"><h2>Campaigns, this month</h2><div class="spacer"></div><span class="chip">live and paused</span></div>
           <div class="body p0"><table><thead><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">CPL</th><th class="num">Booked</th><th class="num">Cost per booking</th><th class="num">Showed</th><th class="num">Members</th><th class="num">Return</th><th>Status</th><th></th></tr></thead><tbody id="mkCamp"></tbody></table></div></div>
         <div>
-          <div class="panel"><div class="head"><h2>Google Local Services</h2><div class="spacer"></div><span class="chip b">LSA</span></div><div class="body" id="mkLsa"></div></div>
+          <div class="panel"><div class="head"><h2>Target areas</h2><div class="spacer"></div><span class="chip n" id="areaZipCount"></span></div>
+          <div class="body p0"><table><thead><tr><th>Area</th><th class="num">ZIPs</th><th class="num">Leads</th><th class="num">Spend</th><th class="num">CPL</th><th class="num">Booked</th><th class="num">Members</th><th class="num">Return</th><th>Share of leads</th></tr></thead><tbody id="mkAreas"></tbody></table></div>
+          <div class="body"><div class="note" id="mkAreasNote"></div></div></div>
+        <div class="panel"><div class="head"><h2>Google Local Services</h2><div class="spacer"></div><span class="chip b">LSA</span></div><div class="body" id="mkLsa"></div></div>
           <div class="panel"><div class="head"><h2>Pace against the month</h2></div><div class="body" id="mkPace"></div></div>
         </div>
       </div>
@@ -661,7 +664,7 @@ const FIRST=['Jordan','Mason','Ethan','Liam','Noah','Aiden','Caleb','Diego','Eli
 const LAST=['Alvarez','Baker','Castillo','Diaz','Ellis','Foster','Garcia','Hayes','Ibarra','Jensen','Keller','Lopez','Morales','Navarro','Ortiz','Patel','Quintero','Reyes','Sandoval','Torres','Uribe','Vargas','Whitaker','Yates','Zamora','Bennett','Cole','Duarte','Espinoza','Flores'];
 const ROLES=[['parent',62],['athlete',30],['coach',5],['fan',3]];
 const SOURCES=[['Social media',48],['Flyer QR',36],['Face to face',24],['Referral',12]];
-const ZIPS=['85212','85209','85234','85295','85297','85142','85225','85206','85233','85213'];
+const ZIPS=TARGET_AREAS.reduce((s,a)=>s.concat(a.zips),[]);
 const NAMES=[];
 function seeded(i){return (i*2654435761)%4294967296/4294967296}
 const WAITLIST=[];
@@ -699,6 +702,17 @@ const CHANNELS=[
  {n:'Flyer QR codes',spend:200,signups:28,show:72},
  {n:'Referral credits',spend:120,signups:12,show:78}
 ];
+const TARGET_AREAS=[
+ {a:'Mesa',zips:['85201','85202','85203','85204','85205','85206','85207','85208','85209','85210','85212','85213','85215'],w:.30,m:0.85,note:'Home market. 8150 E Germann Rd sits in 85212, so this is the cheapest lead in the account and every landing page already points here.'},
+ {a:'Gilbert',zips:['85233','85234','85295','85296','85297','85298'],w:.24,m:0.95,note:'Second volume market and the strongest parent density. No page of its own yet, so Mesa competes for it and loses.'},
+ {a:'Chandler',zips:['85224','85225','85226','85248','85249','85286'],w:.14,m:1.00,note:'Steady, higher household income, responds to the retargeting set more than cold prospecting.'},
+ {a:'Queen Creek',zips:['85140','85142'],w:.10,m:1.15,note:'Fast growth, younger families. 85143 is shared with San Tan Valley and is counted there.'},
+ {a:'San Tan Valley',zips:['85143','85144'],w:.08,m:1.30,note:'Furthest drive and the longest consideration window. Keep it in the radius but not in the first dollar.'},
+ {a:'Tempe',zips:['85281','85282','85283','85284'],w:.08,m:1.05,note:'Dense, close, but a smaller share of baseball and softball households. Works for strength and adult programs.'},
+ {a:'Apache Junction',zips:['85119','85120','85219','85220'],w:.06,m:1.45,note:'Lowest density and the highest cost per lead. Included because Steve asked for it, held to a small budget share.'}
+];
+const AREA_TOTAL_ZIPS=TARGET_AREAS.reduce((s,a)=>s+a.zips.length,0);
+
 const BUDGET=2000;
 
 const WL_WEEKS=[6,8,9,11,12,14,13,16,15,16];
@@ -3974,7 +3988,57 @@ function renderKstrip(){
 document.addEventListener('click',function(){setTimeout(function(){renderKstrip()},80)},true);
 
 /* ---------- marketing ---------- */
+
+/* ---------- target areas: the geo layer the ads actually run on ---------- */
+function areaRows(){
+  const tl=CAMPAIGNS.reduce((s,c)=>s+c.leads,0);
+  const ts=CAMPAIGNS.reduce((s,c)=>s+c.spend,0);
+  const tb=CAMPAIGNS.reduce((s,c)=>s+c.booked,0);
+  const tm=CAMPAIGNS.reduce((s,c)=>s+c.members,0);
+  const base=ts/tl;
+  let rows=TARGET_AREAS.map(a=>{
+    const leads=Math.round(tl*a.w);
+    const cpl=base*a.m;
+    return {a:a.a,zips:a.zips,leads:leads,spend:leads*cpl,cpl:cpl,
+            booked:Math.round(leads*tb/tl),members:Math.round(leads*tm/tl),note:a.note};
+  });
+  const raw=rows.reduce((s,r)=>s+r.spend,0);
+  rows.forEach(r=>{r.spend=r.spend*ts/raw});
+  rows.forEach(r=>{r.ret=r.spend? r.members*arpu()/r.spend : 0});
+  return rows;
+}
+function renderAreas(){
+  const rows=areaRows().slice().sort((x,y)=>y.leads-x.leads);
+  const tl=rows.reduce((s,r)=>s+r.leads,0);
+  document.getElementById('areaZipCount').textContent=AREA_TOTAL_ZIPS+' ZIPs';
+  document.getElementById('mkAreas').innerHTML=rows.map((r,i)=>
+    '<tr onclick="areaOpen('+i+')" style="cursor:pointer"><td class="wrap"><b>'+r.a+'</b><div class="muted sm">'+r.zips.length+' ZIPs</div></td>'+
+    '<td class="num mono">'+r.zips.length+'</td><td class="num">'+r.leads+'</td><td class="num">'+money(r.spend)+'</td>'+
+    '<td class="num">'+money(r.cpl)+'</td><td class="num">'+r.booked+'</td><td class="num">'+r.members+'</td>'+
+    '<td class="num">'+(r.ret>=3?'<span class="chip g">':r.ret>=1.5?'<span class="chip a">':'<span class="chip r">')+r.ret.toFixed(1)+'x</span></td>'+
+    '<td><span class="track" style="display:block;height:6px;background:#e8eef4;border-radius:4px"><span class="fill" style="display:block;height:6px;border-radius:4px;background:#2f6f5e;width:'+Math.round(r.leads/tl*100)+'%"></span></span></td></tr>').join('');
+  const best=rows.slice().sort((x,y)=>x.cpl-y.cpl)[0];
+  const worst=rows.slice().sort((x,y)=>y.cpl-x.cpl)[0];
+  document.getElementById('mkAreasNote').innerHTML='Steve\'s seven target areas, '+AREA_TOTAL_ZIPS+' delivery ZIPs, and every campaign is geo-locked to them. <b>'+best.a+'</b> is the cheapest lead at '+money(best.cpl)+' and <b>'+worst.a+'</b> the dearest at '+money(worst.cpl)+', a '+Math.round(worst.cpl/best.cpl*100-100)+' percent spread for the same creative. Click an area for the ZIP list that goes into Meta and Google.';
+}
+function areaOpen(i){
+  const rows=areaRows().slice().sort((x,y)=>y.leads-x.leads);
+  const r=rows[i]; if(!r)return;
+  openModal(r.a+' · '+r.zips.length+' target ZIPs',
+    '<div class="kpis" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">'+
+      '<div class="kpi"><div class="k">Leads</div><div class="v">'+r.leads+'</div></div>'+
+      '<div class="kpi"><div class="k">Cost per lead</div><div class="v">'+money(r.cpl)+'</div></div>'+
+      '<div class="kpi"><div class="k">Booked</div><div class="v">'+r.booked+'</div></div>'+
+      '<div class="kpi"><div class="k">Members won</div><div class="v">'+r.members+'</div></div>'+
+    '</div>'+
+    '<div class="note" style="margin-top:12px"><b>ZIPs to target:</b> <span class="mono">'+r.zips.join(', ')+'</span></div>'+
+    '<div class="note">'+r.note+'</div>'+
+    '<div class="acts"><button class="btn blue" onclick="toast(\'Targeting copied: '+r.zips.join(' ')+'\')">Copy the ZIP list</button>'+
+    '<button class="btn ghost" onclick="toast(\'Budget shift queued for '+r.a+'\')">Shift budget here</button></div>');
+}
+
 function renderMarketing(){
+  renderAreas();
   const sp=totalSpend(), ld=totalLeads(), bk=totalBooked(), sh=totalShowed(), pm=paidMembers();
   document.getElementById('mkKpis').innerHTML=[
     kpi('Spend this month',money(sp),Math.round(sp/BUDGET*100)+'% of '+money(BUDGET),sp>BUDGET?'dn':''),
