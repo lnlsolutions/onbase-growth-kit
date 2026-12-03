@@ -245,6 +245,30 @@ tbody tr.sel{background:#FBF3EA}
   .fnlab b{font-size:12px}
   .move{padding:9px 10px}
 }
+
+/* simpler marketing layout */
+.plain{background:linear-gradient(135deg,#f3f8f6,#eef5f2);border:1px solid #d6e6df;border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:14px;line-height:1.55;color:#20362e}
+.plain b{color:#12352a}
+.phelp{font-size:12.5px;line-height:1.5;color:var(--muted);margin:0 0 10px}
+.mk2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start}
+table.simple{width:100%;border-collapse:collapse}
+table.simple th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.simple td{padding:9px 10px;border-bottom:1px solid #eef1f3;font-size:13px;vertical-align:middle}
+table.simple tr:last-child td{border-bottom:0}
+table.simple td.wrap{min-width:190px}
+table.simple .num{text-align:right}
+@media(max-width:640px){table.simple th,table.simple td{padding:7px 8px;font-size:12px}
+  /* on a phone show only the columns that answer the question */
+  table.simple.camp th:nth-child(4),table.simple.camp td:nth-child(4),
+  table.simple.camp th:nth-child(5),table.simple.camp td:nth-child(5),
+  table.simple.camp th:nth-child(6),table.simple.camp td:nth-child(6){display:none}
+  table.simple.areas th:nth-child(2),table.simple.areas td:nth-child(2),
+  table.simple.areas th:nth-child(4),table.simple.areas td:nth-child(4),
+  table.simple.areas th:nth-child(5),table.simple.areas td:nth-child(5),
+  table.simple.areas th:nth-child(6),table.simple.areas td:nth-child(6),
+  table.simple.areas th:nth-child(8),table.simple.areas td:nth-child(8){display:none}
+  table.simple td.wrap{min-width:0}
+}
 </style></head><body>
 <div class="gate" id="gate"><div class="box">
   <div class="mark" style="margin-bottom:10px">O</div>
@@ -472,18 +496,26 @@ tbody tr.sel{background:#FBF3EA}
 
     <section class="view" id="v-marketing">
       <div class="cards" id="mkKpis"></div>
-      <div class="cols">
-        <div class="panel"><div class="head"><h2>Campaigns, this month</h2><div class="spacer"></div><span class="chip">live and paused</span></div>
-          <div class="body p0"><table><thead><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">CPL</th><th class="num">Booked</th><th class="num">Cost per booking</th><th class="num">Showed</th><th class="num">Members</th><th class="num">Return</th><th>Status</th><th></th></tr></thead><tbody id="mkCamp"></tbody></table></div></div>
-        <div>
-          <div class="panel"><div class="head"><h2>Target areas</h2><div class="spacer"></div><span class="chip n" id="areaZipCount"></span></div>
-          <div class="body p0"><table><thead><tr><th>Area</th><th class="num">ZIPs</th><th class="num">Leads</th><th class="num">Spend</th><th class="num">CPL</th><th class="num">Booked</th><th class="num">Members</th><th class="num">Return</th><th>Share of leads</th><th></th></tr></thead><tbody id="mkAreas"></tbody></table></div>
-          <div class="body"><div class="note" id="mkAreasNote"></div></div></div>
-        <div class="panel"><div class="head"><h2>Google Local Services</h2><div class="spacer"></div><span class="chip b">LSA</span></div><div class="body" id="mkLsa"></div></div>
-          <div class="panel"><div class="head"><h2>Pace against the month</h2></div><div class="body" id="mkPace"></div></div>
-        </div>
+      <div class="plain" id="mkSummary"></div>
+
+      <div class="panel"><div class="head"><h2>1. Every campaign this month</h2><div class="spacer"></div><span class="chip">live and paused</span></div>
+        <div class="body" style="padding-bottom:0"><div class="phelp">Each row is one ad you are paying for. <b>Return</b> means dollars of membership revenue back for every dollar spent, so 4.0x is four dollars back for one in.</div></div>
+        <div class="body p0"><table class="simple camp"><thead><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">Cost per lead</th><th class="num">Booked</th><th class="num">Members</th><th class="num">Return</th></tr></thead><tbody id="mkCamp"></tbody></table></div></div>
+
+      <div class="panel"><div class="head"><h2>2. Where those leads come from</h2><div class="spacer"></div><span class="chip n" id="areaZipCount"></span></div>
+        <div class="body" style="padding-bottom:0"><div class="phelp">The seven areas Steve named, and the ZIPs inside each one. <b>Cost per member</b> is the real test: what it costs to win one paying member from that area.</div></div>
+        <div class="body p0"><table class="simple areas"><thead><tr><th>Area</th><th class="num">ZIPs</th><th class="num">Leads</th><th class="num">Spend</th><th class="num">Cost per lead</th><th class="num">Members</th><th class="num">Cost per member</th><th></th></tr></thead><tbody id="mkAreas"></tbody></table></div>
+        <div class="body"><div class="note" id="mkAreasNote"></div></div></div>
+
+      <div class="mk2">
+        <div class="panel"><div class="head"><h2>3. Google Local Services</h2><div class="spacer"></div><span class="chip b">LSA</span></div>
+          <div class="body"><div class="phelp" style="margin-bottom:10px">The pay-per-call ads on Google. Someone already searching for this finds you, which is why it converts best.</div><div id="mkLsa"></div></div></div>
+        <div class="panel"><div class="head"><h2>4. Pace against the month</h2></div>
+          <div class="body"><div class="phelp" style="margin-bottom:10px">How far through the budget and the goals you are with the month partly gone.</div><div id="mkPace"></div></div></div>
       </div>
-      <div class="panel"><div class="head"><h2>Where the money should move</h2><div class="spacer"></div><span class="chip a">same budget, better mix</span></div><div class="body" id="mkMove"></div></div>
+
+      <div class="panel"><div class="head"><h2>5. Where the money should move</h2><div class="spacer"></div><span class="chip a">same budget, better mix</span></div>
+        <div class="body"><div class="phelp" style="margin-bottom:10px">Your worst campaign on the left, your best on the right. Moving money across costs nothing extra.</div><div id="mkMove"></div></div></div>
     </section>
 
     <section class="view" id="v-funnel">
@@ -1885,33 +1917,13 @@ go=function(v){_askGoBase(v); askChips();
   askAutoOpen();
 };
 
-/* ---------- the assistant opens itself on every screen ----------
-   Lands closed, then opens about two and a half seconds later so the
-   person has time to read the screen first. Closing it is respected
-   until the next screen, which re-arms it. */
-let _askAutoT=null;
-function askAutoOpen(){
-  clearTimeout(_askAutoT);
-  _askAutoT=setTimeout(function(){
-    try{
-      if(document.getElementById('gate'))return;
-      const m=document.getElementById('modal');
-      if(m&&m.classList.contains('open'))return;
-      const p=document.getElementById('askPanel'); if(!p)return;
-      if(ASK_OPEN)return;
-      const inp=document.getElementById('askInput');
-      if(inp&&document.activeElement===inp)return;
-      ASK_OPEN=true; p.classList.add('on');
-      const f=document.getElementById('askFab'); if(f)f.classList.add('on');
-      askChips();
-      const sc=document.getElementById('askScope'), tl=document.getElementById('ttl');
-      if(sc&&tl)sc.textContent='answering on '+(tl.textContent||'this screen').toLowerCase();
-    }catch(e){}
-  },2500);
-}
+/* ---------- the assistant stays docked in the corner ----------
+   It used to open itself on every screen. It no longer does. The Ask
+   button sits in the bottom right and opens only when it is clicked. */
+function askAutoOpen(){ /* retired: the panel opens only on a click */ }
 
-document.addEventListener('DOMContentLoaded',function(){askPanel();askAutoOpen();});
-if(document.readyState!=='loading'){askPanel();askAutoOpen();}
+document.addEventListener('DOMContentLoaded',function(){askPanel();});
+if(document.readyState!=='loading'){askPanel();}
 
 </script>
 <script>
@@ -4025,11 +4037,10 @@ function renderAreas(){
   const tl=rows.reduce((s,r)=>s+r.leads,0);
   document.getElementById('areaZipCount').textContent=AREA_TOTAL_ZIPS+' ZIPs';
   document.getElementById('mkAreas').innerHTML=rows.map((r,i)=>
-    '<tr><td class="wrap"><b>'+r.a+'</b><div class="muted sm">'+r.zips.length+' ZIPs</div></td>'+
-    '<td class="num mono">'+r.zips.length+'</td><td class="num">'+r.leads+'</td><td class="num">'+money(r.spend)+'</td>'+
-    '<td class="num">'+money(r.cpl)+'</td><td class="num">'+r.booked+'</td><td class="num">'+r.members+'</td>'+
-    '<td class="num">'+(r.ret>=3?'<span class="chip g">':r.ret>=1.5?'<span class="chip a">':'<span class="chip r">')+r.ret.toFixed(1)+'x</span></td>'+
-    '<td><span class="track" style="display:block;height:6px;background:#e8eef4;border-radius:4px"><span class="fill" style="display:block;height:6px;border-radius:4px;background:#2f6f5e;width:'+Math.round(r.leads/tl*100)+'%"></span></span></td>'+
+    '<tr><td class="wrap"><b style="color:#2f6f5e;text-decoration:underline;cursor:pointer" onclick="areaOpen('+i+')">'+r.a+'</b><div class="muted sm">'+r.zips.length+' ZIPs · click for the list</div></td>'+
+    '<td class="num">'+r.zips.length+'</td><td class="num">'+r.leads+'</td><td class="num">'+money(r.spend)+'</td>'+
+    '<td class="num">'+money(r.cpl)+'</td><td class="num">'+r.members+'</td>'+
+    '<td class="num">'+money(r.cpl*r.leads/Math.max(1,r.members))+'</td>'+
     '<td><button class="btn sm" onclick="event.stopPropagation();areaOpen('+i+')">ZIPs</button></td></tr>').join('');
   const best=rows.slice().sort((x,y)=>x.cpl-y.cpl)[0];
   const worst=rows.slice().sort((x,y)=>y.cpl-x.cpl)[0];
@@ -4063,6 +4074,15 @@ function renderMarketing(){
     kpi('First month return',(sp? (pm*arpu()/sp).toFixed(1):0)+'x',money(pm*arpu())+' of revenue')
   ].join('');
 
+  const summary=document.getElementById('mkSummary');
+  if(summary){
+    const cpm=pm?sp/pm:0;
+    summary.innerHTML='This month you have spent <b>'+money(sp)+'</b> and won <b>'+pm+' paying members</b>. '+
+      'That works out to <b>'+money(sp/ld)+' per lead</b> and <b>'+money(cpm)+' per member</b>. '+
+      'Every dollar spent has come back as <b>'+(pm*arpu()/sp).toFixed(1)+' dollars</b> of membership revenue in the first month. '+
+      'Read the sections below in order: what you are running, where the leads came from, the one channel that converts best, how the month is pacing, and the one change worth making.';
+  }
+
   const best=CAMPAIGNS.filter(c=>c.status==='On').slice().sort((a,b)=>roasOf(b)-roasOf(a))[0];
   const worst=CAMPAIGNS.filter(c=>c.status==='On').slice().sort((a,b)=>roasOf(a)-roasOf(b))[0];
   document.getElementById('mkLsa').innerHTML=
@@ -4078,17 +4098,14 @@ function renderMarketing(){
     '<button class="btn sm" onclick="adjustLsa()">Adjust LSA budget</button></div>';
 
   document.getElementById('mkCamp').innerHTML=CAMPAIGNS.map((c,i)=>{
-    const cpl=c.spend/c.leads, cpb=c.spend/c.booked, roas=roasOf(c);
+    const cpl=c.spend/c.leads, roas=roasOf(c);
     const tone=roas>=3?'g':roas>=1.5?'a':'r';
-    return '<tr><td class="wrap"><b>'+c.n+'</b><div class="muted sm">'+c.type+' · '+c.ch+'</div></td>'+
+    return '<tr><td class="wrap"><b style="color:#2f6f5e;text-decoration:underline;cursor:pointer" onclick="event.stopPropagation();openCampaign('+i+')">'+c.n+'</b><div class="muted sm">'+c.type+' · '+c.ch+' · <span style="color:'+(c.status==='On'?'#2f6f5e':'#9a8c76')+'">'+c.status+'</span></div></td>'+
       '<td class="num">'+money(c.spend)+'</td><td class="num">'+c.leads+'</td><td class="num">'+money(cpl)+'</td>'+
-      '<td class="num">'+c.booked+'</td><td class="num">'+money(cpb)+'</td>'+
-      '<td class="num">'+c.showed+'</td><td class="num">'+c.members+'</td>'+
-      '<td class="num"><span class="chip '+tone+'">'+roas.toFixed(1)+'x</span></td>'+
-      '<td><span class="chip '+(c.status==='On'?'g':'')+'">'+c.status+'</span></td>'+
-      '<td><button class="btn sm" onclick="openCampaign('+i+')">Open</button></td></tr>';
+      '<td class="num">'+c.booked+'</td><td class="num">'+c.members+'</td>'+
+      '<td class="num"><span class="chip '+tone+'">'+roas.toFixed(1)+'x</span></td></tr>';
   }).join('')+
-   '<tr class="totrow"><td><b>Total</b></td><td class="num"><b>'+money(sp)+'</b></td><td class="num"><b>'+ld+'</b></td><td class="num">'+money(sp/ld)+'</td><td class="num"><b>'+bk+'</b></td><td class="num">'+money(sp/bk)+'</td><td class="num">'+sh+'</td><td class="num"><b>'+pm+'</b></td><td class="num"><b>'+(pm*arpu()/sp).toFixed(1)+'x</b></td><td></td><td></td></tr>';
+   '<tr class="totrow"><td><b>Everything together</b></td><td class="num"><b>'+money(sp)+'</b></td><td class="num"><b>'+ld+'</b></td><td class="num">'+money(sp/ld)+'</td><td class="num"><b>'+bk+'</b></td><td class="num"><b>'+pm+'</b></td><td class="num"><b>'+(pm*arpu()/sp).toFixed(1)+'x</b></td></tr>';
 
   const pace=Math.round(sp/BUDGET*100);
   document.getElementById('mkPace').innerHTML=bars([
