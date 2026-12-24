@@ -2911,6 +2911,12 @@ function tenStatusChip(s){
 
 function renderTenants(){
   const box=document.getElementById('v-tenants'); if(!box) return;
+  if(!TENANTS.length){
+    box.innerHTML='<div class="panel"><div class="head"><h2>Tenants</h2></div><div class="body">'+
+      '<div class="s" style="color:#5A6A82">No tenant records yet. A tenant is another gym running on this same foundation: '+
+      'its own login, private server and storage bucket, billed separately. Nothing is listed until the first one is created.</div></div></div>';
+    return;
+  }
   const t=tenFind(TEN_SEL), p=tenP(t);
   const pctUsed=Math.round(t.used/p.gb*100);
 
