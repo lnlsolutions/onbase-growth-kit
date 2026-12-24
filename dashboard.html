@@ -427,6 +427,7 @@ table.simple .num{text-align:right}
       <button data-v="reviews"><span class="ic">★</span><span>Reviews</span></button>
       <button data-v="trends"><span class="ic">◐</span><span>Benchmarks</span></button>
       <div class="navsec">Platform</div>
+      <button data-v="conn"><span class="ic">⚭</span><span>Connections</span></button>
       <button data-v="server"><span class="ic">▤</span><span>Server</span></button>
       <button data-v="tenants"><span class="ic">⛨</span><span>Tenants</span></button>
       <button data-v="sources"><span class="ic">◍</span><span>Data sources</span></button>
@@ -466,6 +467,11 @@ table.simple .num{text-align:right}
 
     <section class="view" id="v-tenants"></section>
 
+    <section class="view" id="v-conn">
+      <h1 style="font-size:20px;margin:4px 0 2px">Connections</h1>
+      <p class="s" style="color:#5A6A82;margin:0 0 14px">Paste each account once and press Save, then Test. Secrets stay on the server and are never shown back in full.</p>
+      <div id="obConnCards"></div>
+    </section>
     <section class="view" id="v-server">
       <div class="cards" id="svKpis"></div>
       <div class="cols">
@@ -4387,6 +4393,79 @@ setTimeout(()=>{ try{ askPanel(); }catch(e){} }, 900);
       setTimeout(shut,140);});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+
+<script>
+/* ===== ONBASE connections: HubSpot, Google, Meta, TikTok, saved server side ===== */
+(function(){
+  var API='https://superagent-c4c9cb88.base44.app/functions/onbaseConnections';
+  var KEY='ob_token';
+  try{
+    var q=new URLSearchParams(location.search).get('k');
+    if(q){ localStorage.setItem(KEY,q); try{ history.replaceState(null,'',location.pathname); }catch(e){} }
+  }catch(e){}
+  function tok(){ try{ return localStorage.getItem(KEY)||''; }catch(e){ return ''; } }
+  function post(b){ return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(b)}).then(function(r){return r.json()}); }
+  var DEFS=[
+    {p:'hubspot',title:'HubSpot',hint:'Private app token from HubSpot. Used to push new waitlist signups and pull contacts.',fields:[{k:'token',label:'Private app token',secret:true,ph:'pat-na1-...'}]},
+    {p:'gmail',title:'Google / Gmail',hint:'Gmail address plus a 16 character Google app password. Covers mail; Drive files come through the same Google account.',fields:[{k:'email',label:'Gmail address',ph:'name@onbaseathlete.com'},{k:'app_password',label:'Google app password',secret:true,ph:'16 characters'}]},
+    {p:'meta',title:'Meta Ads',hint:'Only if Meta ads run for ONBASE.',fields:[{k:'access_token',label:'Access token',secret:true,ph:'EAAG...'},{k:'ad_account_id',label:'Ad account ID',ph:'act_1234567890'}]},
+    {p:'tiktok',title:'TikTok Ads',hint:'Only if TikTok ads run for ONBASE.',fields:[{k:'access_token',label:'Access token',secret:true},{k:'advertiser_id',label:'Advertiser ID'}]}
+  ];
+  var ST={};
+  function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+  window.obConnSave=function(p){
+    var f={};
+    document.querySelectorAll('input[data-obp="'+p+'"]').forEach(function(i){
+      if(i.getAttribute('data-keep')) return;
+      var v=(i.value||'').trim(); if(v) f[i.getAttribute('data-obk')]=v;
+    });
+    if(!Object.keys(f).length){ alert('Fill the fields first, then press Save.'); return; }
+    post({action:'save',token:tok(),provider:p,fields:f}).then(function(d){
+      if(!d.ok){ alert(d.error||'Could not save.'); return; }
+      alert('Saved. Press Test to check it.');
+      load();
+    }).catch(function(){ alert('Could not reach the server.'); });
+  };
+  window.obConnTest=function(p){
+    post({action:'test',token:tok(),provider:p}).then(function(d){
+      alert(d.ok?(d.detail||'It works.'):('Not working yet: '+(d.detail||d.error||'no reason given')));
+      load();
+    }).catch(function(){ alert('Could not reach the server.'); });
+  };
+  function paint(){
+    var box=document.getElementById('obConnCards'); if(!box) return;
+    if(!tok()){ box.innerHTML='<div class="panel"><div class="body"><div class="s" style="color:#5A6A82">Open this page with your ONBASE link (it ends in ?k=...) so the dashboard knows who is saving. The link is the same one that opens this dashboard.</div></div></div>'; return; }
+    box.innerHTML=DEFS.map(function(d){
+      var row=ST[d.p]||{}; var st=row.status||'untested';
+      var cls=st==='connected'?'ok':(st==='error'?'bad':'n');
+      var lab=st==='connected'?'Connected':(st==='error'?'Check it':'Not connected');
+      var f=row.fields||{};
+      return '<div class="panel" style="margin-bottom:10px"><div class="head"><h2 style="font-size:13.5px">'+d.title+'</h2><div class="spacer"></div><span class="chip '+cls+'">'+lab+'</span></div>'+
+        '<div class="body"><div class="s" style="margin-bottom:8px">'+d.hint+'</div>'+
+        d.fields.map(function(fd){
+          var v=f[fd.k]||''; var masked=fd.secret&&/•/.test(v);
+          return '<div style="margin-bottom:8px"><label style="font-size:11px;font-weight:700;color:#5A6A82;text-transform:uppercase;letter-spacing:.05em">'+fd.label+'</label>'+
+            '<input data-obp="'+d.p+'" data-obk="'+fd.k+'" '+(fd.secret?'type="password"':'')+' value="'+esc(v)+'" placeholder="'+esc(fd.ph||'')+'"'+(masked?' data-keep="1"':'')+
+            ' style="width:100%;padding:9px 10px;border:1px solid #E2E8F1;border-radius:8px;font-size:13px"></div>';
+        }).join('')+
+        '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn blue sm" onclick="obConnSave(\''+d.p+'\')">Save</button>'+
+        '<button class="btn sm" onclick="obConnTest(\''+d.p+'\')">Test</button></div>'+
+        (row.detail?'<div class="s" style="margin-top:6px;color:#5A6A82">'+esc(row.detail)+'</div>':'')+
+        '</div></div>';
+    }).join('');
+  }
+  function load(){
+    if(!tok()){ paint(); return; }
+    post({action:'status',token:tok()}).then(function(d){
+      if(d.ok){ ST={}; (d.sources||[]).forEach(function(s){ ST[s.provider]=s; }); }
+      paint();
+    }).catch(function(){ paint(); });
+  }
+  function renderObConn(){ load(); }
+  if(typeof RENDER!=='undefined'){ RENDER.conn=renderObConn; }
+  else { document.addEventListener('DOMContentLoaded',function(){ if(typeof RENDER!=='undefined') RENDER.conn=renderObConn; }); }
 })();
 </script>
 </body></html>
