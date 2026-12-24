@@ -1313,9 +1313,27 @@ function copyMove(i){
 
 /* ---------- boot ---------- */
 const RENDER={overview:renderOverview,waitlist:renderWaitlist,members:renderMembers,revenue:renderRevenue,schedule:renderSchedule,coaches:renderCoaches,retention:renderRetention,reviews:renderReviews,recovery:renderRecovery,trends:renderTrends};
+
+/* no invented numbers, and no NaN either: an empty panel shows a dash */
+function scrubEmpty(root){
+  try{
+    var host=root||document.body;
+    var w=document.createTreeWalker(host, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while((n=w.nextNode())){
+      var t=n.nodeValue;
+      if(t && /\b(NaN|undefined|Infinity)\b/.test(t)){
+        n.nodeValue=t.replace(/\b(NaN|undefined|Infinity)\b/g,'\u2014');
+      }
+    }
+  }catch(e){}
+}
+window.scrubEmpty=scrubEmpty;
 function renderAll(){Object.keys(RENDER).forEach(function(k){
   try{ RENDER[k](); }catch(e){ console.warn('panel needs real data',k,e&&e.message); }
-})}
+});
+  scrubEmpty();
+}
 function unlock(){
   const v=(document.getElementById('gateCode').value||'').trim().toLowerCase();
   if(v===CODE){document.getElementById('gate').remove();renderAll();}
