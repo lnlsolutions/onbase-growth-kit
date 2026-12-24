@@ -1329,6 +1329,18 @@ function scrubEmpty(root){
   }catch(e){}
 }
 window.scrubEmpty=scrubEmpty;
+/* keep it scrubbed on every tab switch, not just the first paint */
+(function(){
+  if(window.obScrubObserver) return;
+  window.obScrubObserver=true;
+  var t=null;
+  var mo=new MutationObserver(function(){
+    clearTimeout(t); t=setTimeout(function(){ if(window.scrubEmpty) window.scrubEmpty(); }, 80);
+  });
+  document.addEventListener('DOMContentLoaded',function(){ mo.observe(document.body,{childList:true,subtree:true,characterData:true}); });
+  if(document.readyState!=='loading') mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+
 function renderAll(){Object.keys(RENDER).forEach(function(k){
   try{ RENDER[k](); }catch(e){ console.warn('panel needs real data',k,e&&e.message); }
 });
