@@ -1063,7 +1063,7 @@ function renderMembers(){
     kpi('MRR',money(tot),'recurring, billed on the 1st'),
     kpi('ARPM',money(arpu()),'target '+money(250)),
     kpi('Family add-ons',FAMILY_ADDONS,'at '+money(ADDON_PRICE)+' each'),
-    kpi('Highest plan',PLANS.reduce((a,b)=>b.price>a.price?b:a).n,money(PLANS.reduce((a,b)=>Math.max(a,b.price),0))+' a month'),
+    kpi('Highest plan',(PLANS.length?PLANS.reduce((a,b)=>b.price>a.price?b:a,PLANS[0]).n:'\u2014'),money(PLANS.reduce((a,b)=>Math.max(a,b.price),0))+' a month'),
     kpi('To 250 members',250-members()+' left','at '+money(250)+' average')
   ].join('');
   document.getElementById('mbBody').innerHTML=PLANS.map((p,i)=>'<tr><td><b>'+p.n+'</b></td><td>'+p.cat+'</td><td class="num">'+money(p.price)+'</td><td class="num">'+p.sold+'</td><td class="num">'+money(p.price*p.sold)+'</td><td class="num">'+pct(p.sold/members()*100)+'</td><td><button class="btn sm" onclick="sellTo('+i+')">Sell</button></td></tr>').join('');
@@ -1178,9 +1178,9 @@ function renderCoaches(){
     kpi('Coaches on staff',COACHES.length,'2 with pro credentials'),
     kpi('Sessions this week',sessions,'private and group'),
     kpi('Coach revenue',money(rev),'booked, this week'),
-    kpi('Average load',pct(COACHES.reduce((s,c)=>s+c.load,0)/COACHES.length),'target 75%'),
+    kpi('Average load',COACHES.length?pct(COACHES.reduce((s,c)=>s+c.load,0)/COACHES.length):'\u2014','target 75%'),
     kpi('Open gaps',COACHES.reduce((s,c)=>s+c.gaps,0),'hours that could sell'),
-    kpi('Revenue per hour',money(rev/COACHES.reduce((s,c)=>s+c.hours,0)),'blended')
+    kpi('Revenue per hour',COACHES.reduce((s,c)=>s+c.hours,0)?money(rev/COACHES.reduce((s,c)=>s+c.hours,0)):'\u2014','blended')
   ].join('');
   document.getElementById('coBody').innerHTML=COACHES.map((c,i)=>'<tr><td><b>'+c.n+'</b><div class="tag">'+c.on+'</div></td><td class="tag">'+c.spec+'</td><td class="num">'+c.sessions+'</td><td class="num">'+c.hours+'</td><td><span class="track" style="display:block;width:80px"><span class="fill '+(c.load>=70?'g':c.load>=50?'':'a')+'" style="width:'+c.load+'%"></span></span><span class="tag">'+c.load+'%</span></td><td class="num">'+c.gaps+'</td><td class="num">'+money(c.rev)+'</td><td><button class="btn sm" onclick="coachModal('+i+')">View</button></td></tr>').join('');
   document.getElementById('coNote').innerHTML='Marcus and Danny carry the premium sessions. Andre and Trey have real inventory: <b>'+COACHES.reduce((s,c)=>s+c.gaps,0)+' open hours</b> that could sell at the $160 average private rate.';
@@ -1235,7 +1235,7 @@ function doTouch(i){
 
 /* ---------- reviews ---------- */
 function renderReviews(){
-  const avg=(REVIEWS.reduce((s,r)=>s+r.stars,0)/REVIEWS.length).toFixed(1);
+  const avg=(REVIEWS.length?REVIEWS.reduce((s,r)=>s+r.stars,0)/REVIEWS.length:0).toFixed(1);
   document.getElementById('rwKpis').innerHTML=[
     kpi('Google rating',avg,'22 reviews lifetime','up'),
     kpi('Replies sent',pct(REVIEWS.filter(r=>r.rep).length/REVIEWS.length*100),'inside 48 hours'),
@@ -1266,7 +1266,7 @@ function renderRecovery(){
     kpi('Recovered this month',7,money(1620)+' back','up'),
     kpi('Recovery rate',pct(7/18*100),'top decile is 25%'),
     kpi('Unconverted leads',LEADS.length,'never paid, gone quiet'),
-    kpi('Avg days quiet',Math.round(LEADS.reduce((s,l)=>s+l.days,0)/LEADS.length),'across the list'),
+    kpi('Avg days quiet',LEADS.length?Math.round(LEADS.reduce((s,l)=>s+l.days,0)/LEADS.length):'\u2014','across the list'),
     kpi('Value at risk',money(cartVal+LEADS.length*180),'if none of them convert','dn')
   ].join('');
   document.getElementById('rcCartBody').innerHTML=CARTS.map((c,i)=>'<tr><td><b>'+c.n+'</b></td><td>'+c.plan+'</td><td class="num">'+money(c.val)+'</td><td class="tag">'+c.at+'</td><td class="num">'+c.tries+'</td><td style="white-space:nowrap"><button class="btn sm" onclick="cartReach('+i+')">'+(c.tries?'Follow up':'Text now')+'</button></td></tr>').join('');
@@ -1313,7 +1313,9 @@ function copyMove(i){
 
 /* ---------- boot ---------- */
 const RENDER={overview:renderOverview,waitlist:renderWaitlist,members:renderMembers,revenue:renderRevenue,schedule:renderSchedule,coaches:renderCoaches,retention:renderRetention,reviews:renderReviews,recovery:renderRecovery,trends:renderTrends};
-function renderAll(){Object.keys(RENDER).forEach(k=>RENDER[k]())}
+function renderAll(){Object.keys(RENDER).forEach(function(k){
+  try{ RENDER[k](); }catch(e){ console.warn('panel needs real data',k,e&&e.message); }
+})}
 function unlock(){
   const v=(document.getElementById('gateCode').value||'').trim().toLowerCase();
   if(v===CODE){document.getElementById('gate').remove();renderAll();}
@@ -2223,7 +2225,7 @@ function geoSave(i){
 
 function renderSeo(){
   const top3=SEO_KW.filter(k=>k[2]<=3).length;
-  const avg=(SEO_KW.reduce((a,k)=>a+k[2],0)/SEO_KW.length).toFixed(1);
+  const avg=(SEO_KW.length?SEO_KW.reduce((a,k)=>a+k[2],0)/SEO_KW.length:0).toFixed(1);
   document.getElementById('seKpis').innerHTML=[
     kpi('Keywords tracked',SEO_KW.length,'Mesa, Gilbert, Chandler and the east valley'),
     kpi('In the top 3',top3,'of '+SEO_KW.length+' tracked','up'),
