@@ -820,15 +820,7 @@ const FIRST=['Jordan','Mason','Ethan','Liam','Noah','Aiden','Caleb','Diego','Eli
 const LAST=['Alvarez','Baker','Castillo','Diaz','Ellis','Foster','Garcia','Hayes','Ibarra','Jensen','Keller','Lopez','Morales','Navarro','Ortiz','Patel','Quintero','Reyes','Sandoval','Torres','Uribe','Vargas','Whitaker','Yates','Zamora','Bennett','Cole','Duarte','Espinoza','Flores'];
 const ROLES=[['parent',62],['athlete',30],['coach',5],['fan',3]];
 const SOURCES=[['Social media',48],['Flyer QR',36],['Face to face',24],['Referral',12]];
-const TARGET_AREAS=[
- {a:'Mesa',zips:['85201','85202','85203','85204','85205','85206','85207','85208','85209','85210','85212','85213','85215'],w:.30,m:0.85,note:'Home market. 8150 E Germann Rd sits in 85212, so this is the cheapest lead in the account and every landing page already points here.'},
- {a:'Gilbert',zips:['85233','85234','85295','85296','85297','85298'],w:.24,m:0.95,note:'Second volume market and the strongest parent density. No page of its own yet, so Mesa competes for it and loses.'},
- {a:'Chandler',zips:['85224','85225','85226','85248','85249','85286'],w:.14,m:1.00,note:'Steady, higher household income, responds to the retargeting set more than cold prospecting.'},
- {a:'Queen Creek',zips:['85140','85142'],w:.10,m:1.15,note:'Fast growth, younger families. 85143 is shared with San Tan Valley and is counted there.'},
- {a:'San Tan Valley',zips:['85143','85144'],w:.08,m:1.30,note:'Furthest drive and the longest consideration window. Keep it in the radius but not in the first dollar.'},
- {a:'Tempe',zips:['85281','85282','85283','85284'],w:.08,m:1.05,note:'Dense, close, but a smaller share of baseball and softball households. Works for strength and adult programs.'},
- {a:'Apache Junction',zips:['85119','85120','85219','85220'],w:.06,m:1.45,note:'Lowest density and the highest cost per lead. Included because Steve asked for it, held to a small budget share.'}
-];
+const TARGET_AREAS=[];
 const AREA_TOTAL_ZIPS=TARGET_AREAS.reduce((s,a)=>s+a.zips.length,0);
 
 const ZIPS=TARGET_AREAS.reduce((s,a)=>s.concat(a.zips),[]);
@@ -850,121 +842,35 @@ const WAITLIST=[];
   }
 })();
 
-const PLANS=[
- {n:'Youth Hitting',cat:'Hitting',price:229,sold:9},
- {n:'Hitting + Strength',cat:'Hitting',price:319,sold:7},
- {n:'Elite Hitting',cat:'Hitting',price:449,sold:3},
- {n:'Strength Only',cat:'Strength',price:149,sold:5},
- {n:'Strength + Speed',cat:'Strength',price:209,sold:3},
- {n:'Nutrition',cat:'Nutrition',price:109,sold:2},
- {n:'Mental Strength',cat:'Mental',price:169,sold:2},
- {n:'Open Gym',cat:'Open gym',price:129,sold:3}
-];
+const PLANS=[];
 /* blended ARPM lands at $250 on this mix: 8,509 of MRR across 34 members */
 let FAMILY_ADDONS=7, ADDON_PRICE=79;
 
-const CHANNELS=[
- {n:'Meta, Instagram and Facebook',spend:1150,signups:62,show:54},
- {n:'Google Search',spend:380,signups:18,show:61},
- {n:'Flyer QR codes',spend:200,signups:28,show:72},
- {n:'Referral credits',spend:120,signups:12,show:78}
-];
+const CHANNELS=[];
 const BUDGET=2000;
 
 const WL_WEEKS=[6,8,9,11,12,14,13,16,15,16];
 const MB_WEEKS=[2,3,4,5,6,7,7];
 
-const MONTHS=[
- {m:'Dec 2026',members:34,mrr:8509,one:4100,target:20000},
- {m:'Jan 2027',members:58,mrr:14500,one:3600,target:24000},
- {m:'Feb 2027',members:86,mrr:21500,one:2400,target:28000},
- {m:'Mar 2027',members:118,mrr:29500,one:1800,target:30000},
- {m:'Apr 2027',members:152,mrr:38000,one:1200,target:60000}
-];
+const MONTHS=[];
 
-const DAYS=[
- {d:'Mon',booked:32,cap:120,peak:22,no:1},
- {d:'Tue',booked:34,cap:120,peak:24,no:2},
- {d:'Wed',booked:36,cap:120,peak:26,no:1},
- {d:'Thu',booked:40,cap:120,peak:29,no:2},
- {d:'Fri',booked:46,cap:120,peak:34,no:3},
- {d:'Sat',booked:48,cap:120,peak:34,no:2},
- {d:'Sun',booked:32,cap:120,peak:22,no:1}
-];
+const DAYS=[];
 const HOURS=[['10a',8],['11a',10],['12p',14],['1p',18],['2p',24],['3p',52],['4p',61],['5p',66],['6p',58],['7p',44]];
 let CANCEL_WINDOW=8;
 
-const COACHES=[
- {n:'Marcus Hale',spec:'Strength · 2x World Series, 14 years MLB',sessions:24,hours:18,load:72,gaps:3,rev:3840,on:'Mon to Thu'},
- {n:'Danny Ruiz',spec:'Pitching · former Mariners',sessions:21,hours:16,load:64,gaps:4,rev:3360,on:'Tue to Fri'},
- {n:'Sofia Medina',spec:'Softball · former collegiate',sessions:18,hours:14,load:56,gaps:5,rev:2520,on:'Mon, Wed, Sat'},
- {n:'Andre Cole',spec:'Hitting',sessions:12,hours:9,load:36,gaps:9,rev:1680,on:'Wed to Sat'},
- {n:'Trey Walton',spec:'Speed and agility',sessions:8,hours:6,load:24,gaps:12,rev:960,on:'Sat only'}
-];
+const COACHES=[];
 
-let RISK=[
- {n:'Jordan Alvarez',plan:'Hitting + Strength',sig:'Card declined twice',days:2},
- {n:'Mia Sandoval',plan:'Elite Hitting',sig:'No booking in 14 days',days:0},
- {n:'Caleb Foster',plan:'Strength Only',sig:'ESA paperwork expires',days:9},
- {n:'Riley Quintero',plan:'Youth Hitting',sig:'No booking in 18 days',days:0},
- {n:'Noah Ibarra',plan:'Open Gym',sig:'Card expired',days:4},
- {n:'Emma Vargas',plan:'Nutrition',sig:'ESA paperwork expires',days:12}
-];
+let RISK=[];
 
-const REVIEWS=[
- {n:'Dana A.',stars:5,txt:'Coach Marcus worked with my son for one session and he already looks different at the plate.',rep:true,src:'Text after session 3'},
- {n:'Mike T.',stars:5,txt:'Clean facility, real coaching, not a babysitting service. Worth the drive from Gilbert.',rep:true,src:'QR at cage'},
- {n:'Priya S.',stars:4,txt:'Great coaching. Wish there were more early morning cage slots.',rep:true,src:'Monthly email'},
- {n:'Chris D.',stars:5,txt:'My daughter plays softball and finally has a place that takes it seriously.',rep:false,src:'Text after session 3'},
- {n:'Alex R.',stars:3,txt:'Parking gets tight at 5pm. Coaching itself is excellent.',rep:false,src:'Google'},
- {n:'Jordan M.',stars:5,txt:'The strength program is legit. My son is 15 and squatting properly for the first time.',rep:true,src:'Text after session 3'}
-];
+const REVIEWS=[];
 let RATING_HIST=[['Jul',4.4],['Aug',4.5],['Sep',4.6],['Oct',4.7],['Nov',4.8]];
 
-let CARTS=[
- {n:'Tyler Brooks',plan:'Hitting + Strength',val:229,at:'22 min ago',tries:0},
- {n:'Samantha Ortiz',plan:'Elite Hitting',val:449,at:'1 hr ago',tries:1},
- {n:'Luis Navarro',plan:'Youth Hitting',val:149,at:'3 hr ago',tries:0},
- {n:'Bethany Cole',plan:'Strength + Speed',val:159,at:'5 hr ago',tries:1},
- {n:'Marcus Ellis',plan:'Mental Strength',val:129,at:'Yesterday',tries:2},
- {n:'Renee Diaz',plan:'Open Gym',val:89,at:'Yesterday',tries:0},
- {n:'Owen Patel',plan:'Youth Hitting',val:149,at:'2 days ago',tries:1},
- {n:'Kayla Jensen',plan:'Nutrition',val:79,at:'2 days ago',tries:0},
- {n:'Diego Reyes',plan:'Hitting + Strength',val:229,at:'3 days ago',tries:2},
- {n:'Nora Keller',plan:'Elite Hitting',val:449,at:'3 days ago',tries:1},
- {n:'Hudson Yates',plan:'Strength Only',val:99,at:'4 days ago',tries:0}
-];
-let LEADS=[
- {n:'Aiden Castillo',src:'Social media',stage:'Filled form, no membership',days:3},
- {n:'Sofia Whitaker',src:'Flyer QR',stage:'Clicked pricing, stopped',days:4},
- {n:'Grant Uribe',src:'Referral',stage:'Toured, never joined',days:6},
- {n:'Paige Flores',src:'Social media',stage:'Filled form, no membership',days:7},
- {n:'Brody Espinoza',src:'Face to face',stage:'Toured, never joined',days:9},
- {n:'Tessa Duarte',src:'Flyer QR',stage:'Clicked pricing, stopped',days:11},
- {n:'Finn Bennett',src:'Social media',stage:'Filled form, no membership',days:13},
- {n:'Isla Morales',src:'Referral',stage:'Toured, never joined',days:15},
- {n:'Declan Hayes',src:'Google',stage:'Clicked pricing, stopped',days:18},
- {n:'Ava Lopez',src:'Social media',stage:'Filled form, no membership',days:21}
-];
+let CARTS=[];
+let LEADS=[];
 
-const BENCH=[
- {k:'Average revenue per member',top:'$250',now:'$250',gap:'ahead'},
- {k:'Monthly churn',top:'under 4%',now:'3.2%',gap:'ahead'},
- {k:'Cage utilization',top:'65%',now:'32%',gap:'behind'},
- {k:'Blended cost per member',top:'under $40',now:'$54',gap:'behind'},
- {k:'Waitlist to member conversion',top:'40%',now:'28%',gap:'behind'},
- {k:'Reviews per month',top:'12',now:'22',gap:'ahead'},
- {k:'Family plan attach rate',top:'25%',now:'21%',gap:'behind'},
- {k:'Coach utilization',top:'75%',now:'50%',gap:'behind'}
-];
+const BENCH=[];
 
-const COMP=[
- {n:'AZ Dingers',did:'Posted a 6 second reel of a 13u hitter off a tee, 41k views',copy:'Yes. Raw cage footage beats produced ads.'},
- {n:'Push Performance',did:'Launched a 6am strength class and filled it in a week',copy:'Yes. There is unsold 10a to 2p inventory.'},
- {n:'Extra Innings Chandler',did:'Ran a $49 first month offer, 60 signups',copy:'Careful. Cheap trials churn hard here.'},
- {n:'D-BAT',did:'Partnered with a travel team for winter cage hours',copy:'Yes. Team blocks fill off-peak cages.'},
- {n:'Ignite Gym',did:'Weekly coach spotlight video, one coach per week',copy:'Yes. Your coaches have the credentials to carry it.'}
-];
+const COMP=[];
 
 let SELECTED_PLAN=null, SELECTED_REVIEW=null;
 
@@ -1423,21 +1329,9 @@ document.getElementById('gateCode').addEventListener('keydown',e=>{if(e.key==='E
    payloads, so the screen behaves the way the connected version will.
    ============================================================ */
 
-const SKIP_ACCOUNT={
-  product:'Skip by PlateOps', env:'Production', zone:'textskip.com',
-  number:'(480) 555-0142', brand:'ONBASE ATHLETE LLC', campaign:'ONBASE appointment follow-up',
-  key:'sk_live_••••••••••••4f21', webhook:'https://onbaseathlete.com/api/skip/hook',
-  lastSync:'2 minutes ago', uptime:'99.98%', latency:'184 ms'
-};
+const SKIP_ACCOUNT={product:'Skip by PlateOps',env:'Not connected',number:'\u2014',brand:'\u2014',campaign:'\u2014',key:'\u2014',webhook:'\u2014',lastSync:'never',uptime:'\u2014',latency:'\u2014'};
 
-const SKIP_KPIS=[
-  ['Contacts in sync','187','120 waitlist, 34 members, 33 leads'],
-  ['Messages, 30 days','1,284','386 came back in'],
-  ['Reply rate','30%','per message sent','up'],
-  ['Bookings from texts','67','attributed to the message'],
-  ['Revenue attributed','$5,901','from 67 texted bookings','up'],
-  ['Opt-out rate','2.2%','9 of 412, industry is 3 to 5%']
-];
+const SKIP_KPIS=[['Texted bookings','\u2014','connect Skip to see this',''],['Texted revenue','\u2014','connect Skip to see this',''],['Messages sent','\u2014','connect Skip to see this',''],['Reply rate','\u2014','connect Skip to see this','']];
 
 const SKIP_FUNNEL=[
   ['Texts sent',100,'',1284],
@@ -1475,7 +1369,7 @@ const SKIP_COMPLIANCE=[
 
 /* Live payload from PlateOps. Nothing in this array is a second database:
    it is the response we render, refreshed on load. */
-const SKIP_TOTALS={booked:67,rev:5901,sent:1284,reply:386,contacts:187};
+const SKIP_TOTALS={booked:0,rev:0,sent:0,reply:0,contacts:0};
 
 /* ---------- skip tab ---------- */
 function renderSkip(){
@@ -2055,15 +1949,7 @@ if(document.readyState!=='loading'){askPanel();}
    Geofencing, SEO tracking, and GTM deployment and optimization
    ============================================================ */
 
-let GEO_FENCES=[
- {n:'ONBASE Athlete HQ',t:'Own facility',r:0.5,dev:1240,imp:8600,clk:412,vis:186,sg:12,on:true},
- {n:'AZ Dingers, Mesa',t:'Competitor',r:1.0,dev:860,imp:5200,clk:214,vis:74,sg:4,on:true},
- {n:'D-BAT Mesa',t:'Competitor',r:1.5,dev:1100,imp:6400,clk:268,vis:92,sg:5,on:true},
- {n:'Extra Innings Chandler',t:'Competitor',r:2.0,dev:940,imp:4800,clk:168,vis:58,sg:3,on:true},
- {n:'Mountain View High School',t:'School',r:1.5,dev:2300,imp:11200,clk:386,vis:142,sg:6,on:true},
- {n:'Mesa Sports Complex',t:'Sports complex',r:3.0,dev:1780,imp:7400,clk:242,vis:88,sg:2,on:true},
- {n:'Gilbert tournament, 4 day event',t:'Event',r:25,dev:3100,imp:9600,clk:301,vis:104,sg:2,on:false}
-];
+let GEO_FENCES=[];
 const GEO_SPEND=310;
 
 let SEO_KW=[
@@ -2160,16 +2046,7 @@ function geoWeek(f,i){
   return out;
 }
 
-let GEO_EVENTS=[
-  {ago:2,f:'D-BAT Mesa',stage:'signup',dev:'d-4f2a'},
-  {ago:6,f:'ONBASE Athlete HQ',stage:'visit',dev:'d-91c7'},
-  {ago:9,f:'Mountain View High School',stage:'click',dev:'d-77be'},
-  {ago:14,f:'AZ Dingers, Mesa',stage:'visit',dev:'d-2c05'},
-  {ago:19,f:'ONBASE Athlete HQ',stage:'click',dev:'d-5a13'},
-  {ago:26,f:'Mesa Sports Complex',stage:'impression',dev:'d-8e61'},
-  {ago:31,f:'Extra Innings Chandler',stage:'click',dev:'d-3b8d'},
-  {ago:38,f:'D-BAT Mesa',stage:'visit',dev:'d-6f04'}
-];
+let GEO_EVENTS=[];
 
 function renderGeo(){
   const t=geoTot();
@@ -2389,26 +2266,9 @@ function seoPush(i){closeModal();toast(SEO_KW[i][0]+' added to the optimization 
 function seoFix(i){SEO_CIT[i][1]='Consistent';SEO_CIT[i][2]='Corrected today';renderSeo();toast(SEO_CIT[i][0]+' updated with the current address and phone')}
 
 /* ---------- GTM deployment: tags, measurement plan, live debug ---------- */
-let GTM_TAGS=[
- {n:'GA4 configuration',plat:'Google Analytics 4',ev:'page_view',trig:'All pages',params:['page_location','page_title','consent_state'],on:true,fired:4820,conv:false,draft:false},
- {n:'GA4 waitlist signup',plat:'Google Analytics 4',ev:'waitlist_signup',trig:'form_submit, waitlist',params:['form_id','fence','value'],on:true,fired:62,conv:true,draft:false},
- {n:'GA4 membership purchase',plat:'Google Analytics 4',ev:'purchase',trig:'purchase',params:['value','currency','plan','fence'],on:true,fired:18,conv:true,draft:false},
- {n:'GA4 book session',plat:'Google Analytics 4',ev:'book_session',trig:'booking_confirmed',params:['cage','coach','session_slot'],on:true,fired:34,conv:true,draft:false},
- {n:'Meta pixel base',plat:'Meta',ev:'page_view',trig:'All pages',params:['page_location'],on:true,fired:4820,conv:false,draft:false},
- {n:'Meta Lead',plat:'Meta',ev:'waitlist_signup',trig:'waitlist submit',params:['fence','value','em'],on:true,fired:41,conv:true,draft:false},
- {n:'Meta Purchase',plat:'Meta',ev:'purchase',trig:'purchase',params:['value','currency'],on:true,fired:18,conv:true,draft:false},
- {n:'Google Ads form conversion',plat:'Google Ads',ev:'waitlist_signup',trig:'waitlist submit',params:['gclid','value'],on:true,fired:41,conv:true,draft:false},
- {n:'Google Ads call conversion',plat:'Google Ads',ev:'phone_click',trig:'phone_click',params:['gclid','number'],on:true,fired:27,conv:true,draft:false},
- {n:'TikTok pixel base',plat:'TikTok',ev:'page_view',trig:'All pages',params:['page_location'],on:false,fired:0,conv:false,draft:false},
- {n:'Microsoft Clarity',plat:'Clarity',ev:'page_view',trig:'All pages',params:['project_id'],on:true,fired:4820,conv:false,draft:false},
- {n:'Scroll depth',plat:'Google Analytics 4',ev:'scroll_depth',trig:'75% scroll',params:['percent','page_location'],on:true,fired:388,conv:false,draft:false}
-];
+let GTM_TAGS=[];
 let GTM_STATE={container:'GTM-8QK4ZP2',version:14,published:'Nov 22, 2026',env:'live',preview:false};
-let GTM_VERSIONS=[
- {v:14,date:'Nov 22, 2026',note:'Meta Lead dedupe, phone_click on the header number'},
- {v:13,date:'Nov 8, 2026',note:'Consent mode v2, GA4 purchase value'},
- {v:12,date:'Oct 24, 2026',note:'Book session event, scroll depth'}
-];
+let GTM_VERSIONS=[];
 const GTM_EVENTS=[
  ['page_view','Every page','page_location, page_title, consent_state'],
  ['waitlist_signup','Waitlist form submit','form_id, fence, value'],
@@ -2600,14 +2460,7 @@ const L2M=0.28;                    /* 34 memberships from 120 waitlist signups *
 const LEADS_NOW=16;                /* last week, WL_WEEKS[9] */
 const LEADS_NEEDED=Math.round((TARGET_MEMBERS-members())/L2M/WEEKS_TO_GOAL);
 
-const LEAD_PLAN=[
- {n:'Meta, Instagram and Facebook',now:5.6,need:16,cpl:19,own:'LNL runs it'},
- {n:'Google Search',now:1.6,need:5,cpl:21,own:'LNL runs it'},
- {n:'Flyer QR codes',now:2.5,need:4,cpl:7,own:'ONBASE prints, LNL tracks'},
- {n:'Referral credits',now:1.1,need:3,cpl:10,own:'ONBASE runs it'},
- {n:'Geofencing',now:0,need:4,cpl:10,own:'LNL runs it'},
- {n:'Organic and SEO',now:0,need:3,cpl:0,own:'LNL runs it'}
-];
+const LEAD_PLAN=[];
 const STAGES=[
  ['Waitlist signups',120,'source: HubSpot forms and flyer QR'],
  ['Contacted by text',112,'93%, Skip sends the first touch'],
@@ -2757,15 +2610,7 @@ function geoPos(f,i){
   return [33.2768+((i%3)-1)*0.012, -111.6450+((i%4)-1.5)*0.014];
 }
 
-const CITY_RANK=[
-  {c:'Mesa',lat:33.4150,lng:-111.7200,rank:3,vol:3480,top3:4},
-  {c:'Gilbert',lat:33.3520,lng:-111.7890,rank:6,vol:1240,top3:2},
-  {c:'Chandler',lat:33.3060,lng:-111.8410,rank:8,vol:980,top3:1},
-  {c:'Queen Creek',lat:33.2480,lng:-111.6340,rank:9,vol:610,top3:1},
-  {c:'Apache Junction',lat:33.4150,lng:-111.5490,rank:12,vol:390,top3:0},
-  {c:'Tempe',lat:33.3910,lng:-111.9190,rank:14,vol:520,top3:0},
-  {c:'Scottsdale',lat:33.4620,lng:-111.8790,rank:16,vol:470,top3:0}
-];
+const CITY_RANK=[];
 function rankClass(r){ return r<=3?'g':r<=7?'b':r<=12?'a':'dn' }
 function rankColor(r){ return r<=3?'#2E7D5B':r<=7?'#046DCD':r<=12?'#D98324':'#C0453B' }
 
@@ -3015,26 +2860,7 @@ const TEN_PLANS={
   scale:{n:'Scale',price:799,gb:250,seats:12,note:'league, many teams, export API'}
 };
 
-let TENANTS=[
- {id:'t_onbase',name:'ONBASE Athlete',loc:'Mesa, AZ',plan:'growth',status:'active',recs:161,users:6,card:'4242',
-  server:'us-west-2 · 2 vCPU · 4 GB',db:'onbase_t_onbase',bucket:'s3://lnl-tenants/t_onbase/',kms:'key/t_onbase/8f21',
-  used:4.2,last:'2 hours ago',gens:14,restored:'Nov 20, 2026',rto:'12 min',members:34,mrr:8509,lastLogin:'Steve Lundin · 22 min ago',domain:'onbase.lnlsolutions.cc',team:'Steve Lundin (manager), Jacobo M., Kayla B., Dana R.'},
- {id:'t_push',name:'Push Performance',loc:'Tempe, AZ',plan:'starter',status:'active',recs:94,users:2,card:'1881',
-  server:'us-west-2 · 1 vCPU · 2 GB',db:'onbase_t_push',bucket:'s3://lnl-tenants/t_push/',kms:'key/t_push/4d77',
-  used:1.8,last:'4 hours ago',gens:11,restored:'Nov 18, 2026',rto:'14 min',members:12,mrr:2148,lastLogin:'Marcus Reed · 3 hours ago',domain:'push.lnlsolutions.cc',team:'Marcus Reed (owner), Tia Reed (coach)'},
- {id:'t_azd',name:'AZ Dingers',loc:'Chandler, AZ',plan:'growth',status:'active',recs:128,users:4,card:'9034',
-  server:'us-west-2 · 2 vCPU · 4 GB',db:'onbase_t_azd',bucket:'s3://lnl-tenants/t_azd/',kms:'key/t_azd/c310',
-  used:3.1,last:'5 hours ago',gens:12,restored:'Nov 21, 2026',rto:'11 min',members:21,mrr:3880,lastLogin:'Dana Whitfield · 5 hours ago',domain:'azdingers.lnlsolutions.cc',team:'Dana Whitfield (owner), 3 coaches'},
- {id:'t_eic',name:'Extra Innings Chandler',loc:'Chandler, AZ',plan:'starter',status:'past_due',recs:77,users:2,card:'5510',
-  server:'us-west-2 · 1 vCPU · 2 GB',db:'onbase_t_eic',bucket:'s3://lnl-tenants/t_eic/',kms:'key/t_eic/2b95',
-  used:2.4,last:'6 days ago',gens:9,restored:'Oct 30, 2026',rto:'14 min',members:9,mrr:1420,lastLogin:'Card declined · 6 days ago',domain:'extrainnings.lnlsolutions.cc',team:'Ray Salas (owner)'},
- {id:'t_ignite',name:'Ignite Gym',loc:'Gilbert, AZ',plan:'starter',status:'suspended',recs:63,users:1,card:'7788',
-  server:'paused',db:'onbase_t_ignite',bucket:'s3://lnl-tenants/t_ignite/',kms:'key/t_ignite/6a04',
-  used:1.2,last:'12 days ago',gens:7,restored:'Oct 12, 2026',rto:'14 min',members:6,mrr:940,lastLogin:'Blocked by paywall · 12 days ago',domain:'ignite.lnlsolutions.cc',team:'Nick Alvarez (owner)'},
- {id:'t_dbat',name:'D-BAT Mesa',loc:'Mesa, AZ',plan:'growth',status:'trial',recs:41,users:3,card:'none',
-  server:'us-west-2 · 2 vCPU · 4 GB',db:'onbase_t_dbat',bucket:'s3://lnl-tenants/t_dbat/',kms:'key/t_dbat/7e18',
-  used:0.9,last:'1 hour ago',gens:4,restored:'not yet',rto:'12 min',trialDays:9,members:0,mrr:0,lastLogin:'Trial walkthrough · 1 hour ago',domain:'dbatmesa.lnlsolutions.cc',team:'Chris Doyle (owner)'}
-];
+let TENANTS=[];
 let TEN_SEL='t_onbase';
 const tenFind=id=>TENANTS.find(t=>t.id===id)||TENANTS[0];
 const tenP=t=>TEN_PLANS[t.plan]||TEN_PLANS.starter;
@@ -4012,32 +3838,11 @@ if(_dayModal2){
    already uses, so no two tabs can disagree.
    ============================================================ */
 
-const CAMPAIGNS=[
- {n:'LSA · Batting and strength training', ch:'Google Search', type:'LSA', spend:240, leads:12, booked:8, showed:6, members:4, status:'On',
-  note:'Google Guaranteed. Calls and messages straight from the local services profile.'},
- {n:'Search · Youth hitting programs', ch:'Google Search', type:'Search', spend:140, leads:6, booked:4, showed:3, members:2, status:'On',
-  note:'Exact match on youth hitting, baseball lessons Mesa and softball training.'},
- {n:'Meta · Waitlist to trial', ch:'Meta, Instagram and Facebook', type:'Prospecting', spend:620, leads:34, booked:17, showed:9, members:5, status:'On',
-  note:'Broad east valley, parents 30 to 50. Highest volume, softest show rate.'},
- {n:'Meta · Retargeting site visits', ch:'Meta, Instagram and Facebook', type:'Retargeting', spend:310, leads:18, booked:10, showed:6, members:3, status:'On',
-  note:'Anyone who hit the pricing page and left. Cheapest booked appointment in the account.'},
- {n:'Meta · Coach and parent video', ch:'Meta, Instagram and Facebook', type:'Prospecting', spend:220, leads:10, booked:5, showed:3, members:1, status:'Paused',
-  note:'Paused last week. Views were cheap, bookings were not.'},
- {n:'Flyer QR · School and league handouts', ch:'Flyer QR codes', type:'Offline', spend:200, leads:28, booked:18, showed:13, members:9, status:'On',
-  note:'Best show rate in the account. Local, warm, and cheap to run.'},
- {n:'Referral credits · Member invites', ch:'Referral credits', type:'Referral', spend:120, leads:12, booked:8, showed:6, members:4, status:'On',
-  note:'$25 credit both ways. Every referral shows up.'}
-];
+const CAMPAIGNS=[];
 
 const LSA={spend:240, budget:400, leads:12, calls:9, messages:3, booked:8, showed:6, members:4, status:'On', badge:'Google Guaranteed'};
 
-const FUNNEL=[
- {k:'Leads', n:120, note:'form fills, calls and DMs'},
- {k:'Contacted', n:98, note:'first touch inside 24 hours'},
- {k:'Booked', n:70, note:'a real appointment on the calendar'},
- {k:'Showed', n:46, note:'walked in the door'},
- {k:'Members', n:28, note:'signed and paying, from paid channels'}
-];
+const FUNNEL=[];
 
 const SPEED={median:4, under5:82, under15:96, noTouch:11};
 
